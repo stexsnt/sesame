@@ -23,7 +23,7 @@ const LEXIQUE = [
   { t: "Bletchley Park", c: "enigma", d: "Centre britannique de décryptage pendant la Seconde Guerre mondiale. Alan Turing et Gordon Welchman y conçoivent les « bombes » qui cherchent les réglages d'Enigma." },
   // Diffie et Hellman
   { t: "Distribution des clés", c: "diffie", d: "Problème de tous les chiffres anciens : il faut s'être mis d'accord sur la clé, en secret, avant le premier message." },
-  { t: "Alice, Bob et Ève", c: "diffie", d: "Personnages habituels de la cryptologie. Alice et Bob veulent communiquer ; Ève écoute tout ce qui passe." },
+  { t: "Alice, Bob et Ève", c: "diffie", d: "Personnages habituels de la cryptographie. Alice et Bob veulent communiquer ; Ève écoute tout ce qui passe." },
   { t: "Fonction à sens unique", c: "diffie", d: "Opération facile à faire et très difficile à défaire. Exemple : calculer une puissance modulaire est rapide, retrouver l'exposant ne l'est pas." },
   { t: "Modulo", c: "diffie", d: "« a mod p » est le reste de la division de a par p. Exemple : 15 625 mod 23 = 8." },
   { t: "Puissance modulaire", c: "diffie", d: "Le reste de g puissance a dans la division par p. On la calcule vite en prenant le reste après chaque multiplication." },

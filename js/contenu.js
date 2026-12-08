@@ -1,5 +1,5 @@
 /* ============================================================
-   CONTENU DE SÉSAME — la cryptologie, de César au quantique.
+   CONTENU DE SÉSAME — la cryptographie, de César au quantique.
 
    Chaque dossier fait jouer les deux rôles : on chiffre avec la technique de l'époque, puis on la casse
    comme elle a été cassée.

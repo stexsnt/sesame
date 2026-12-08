@@ -1,7 +1,7 @@
 {
-  "name": "Sésame, la cryptologie de César au quantique",
+  "name": "Sésame, la cryptographie de César au quantique",
   "short_name": "Sésame",
-  "description": "Dix-sept dossiers de cryptologie pour le lycée : chiffrer, puis casser.",
+  "description": "Dix-sept dossiers de cryptographie pour le lycée : chiffrer, puis casser.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

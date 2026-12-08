@@ -1,6 +1,6 @@
 # Sésame
 
-La cryptologie pour le lycée, de Jules César au quantique. Dans chaque dossier, l'élève chiffre avec la technique de l'époque, puis la casse comme elle a été cassée.
+La cryptographie pour le lycée, de Jules César au quantique. Dans chaque dossier, l'élève chiffre avec la technique de l'époque, puis la casse comme elle a été cassée.
 
 Site statique : aucun serveur, aucun compte, aucune donnée transmise. La progression est enregistrée dans le navigateur de l'élève. Python s'exécute dans le navigateur grâce à Pyodide (dossier `pyodide/`).
 

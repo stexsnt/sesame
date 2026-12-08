@@ -70,7 +70,7 @@ scytale: {
     { t: "lecon", titre: "Une arme secrète, vraiment ?",
       texte: `<p>La scytale est souvent présentée comme le plus ancien appareil de chiffrement militaire. La réalité est moins nette.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> La description précise que tu viens de lire vient de Plutarque, qui écrit au I<sup>er</sup> siècle de notre ère, quatre à cinq cents ans après les faits. Les auteurs plus anciens parlent bien de scytales, mais pas toujours pour des messages secrets. Plusieurs historiens pensent que le bâton servait surtout à <em>authentifier</em> un ordre : seul un message écrit sur le bon bâton se remet en place sur celui du général. D'autres défendent l'idée d'un vrai chiffre. On n'a retrouvé aucune scytale.</aside>
-<p>Quelle que soit la réponse, la scytale pose déjà les deux questions qui traversent toute la cryptologie : <strong>cacher</strong> le contenu d'un message, et <strong>prouver</strong> qui l'a écrit. Tu retrouveras la seconde avec les signatures, vingt-quatre siècles plus tard.</p>` },
+<p>Quelle que soit la réponse, la scytale pose déjà les deux questions qui traversent toute la cryptographie : <strong>cacher</strong> le contenu d'un message, et <strong>prouver</strong> qui l'a écrit. Tu retrouveras la seconde avec les signatures, vingt-quatre siècles plus tard.</p>` },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Chiffrer.</strong> La scytale ne remplace pas les lettres, elle les déplace : c'est une transposition. La clé est le nombre de lettres par tour de bâton.</p>
 <p><strong>Casser.</strong> On essaie les quelques grosseurs possibles.</p>
