@@ -288,13 +288,38 @@ for a in range(1, 12):
 <p>L'article fait l'effet d'une bombe. Pour la première fois, la recherche en cryptographie se fait au grand jour, dans les universités, et non plus seulement dans les services secrets. Aujourd'hui, une variante de cet échange a lieu chaque fois que ton navigateur affiche un cadenas.</p>
 <aside class="contexte"><strong>Ce que l'échange ne fait pas.</strong> Il fabrique un secret commun, mais il ne dit pas avec <em>qui</em>. Si Ève ne se contente pas d'écouter et se glisse entre Alice et Bob, elle peut faire un échange avec chacun et lire tout ce qui passe. Il faut donc aussi prouver son identité : c'est le rôle des signatures, que l'on verra avec le chiffre RSA.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Diffie et Hellman n'étaient pas tout à fait les premiers. Au service britannique du chiffre, James Ellis avait eu l'idée dès 1969, Clifford Cocks et Malcolm Williamson l'avaient réalisée en 1973 et 1974. Tenus au secret, ils n'ont rien pu dire : leur travail n'a été rendu public qu'en décembre 1997, quelques semaines après la mort d'Ellis. Et Hellman lui-même a demandé que l'on ajoute au nom de l'échange celui de Ralph Merkle, un étudiant dont les idées avaient ouvert la voie.</aside>` },
+      { t: "lecon", numero: 9, titre: "Le même échange, sur une courbe",
+        texte: `<p>En 1985, deux mathématiciens, <strong>Neal Koblitz</strong> et <strong>Victor Miller</strong>, ont la même idée chacun de son côté : refaire l'échange de Diffie et Hellman, non plus avec des puissances, mais avec les points d'une <strong>courbe elliptique</strong>. C'est une courbe dont l'équation a la forme <span class="m">y</span>² = <span class="m">x</span>³ + <span class="m">ax</span> + <span class="m">b</span>.</p>
+<p>Sur une telle courbe, on sait combiner deux points pour en obtenir un troisième : la droite qui les relie recoupe la courbe en un autre point, que l'on retourne de l'autre côté de l'axe horizontal. En partant d'un point <span class="m">G</span> connu de tous, et en le combinant avec lui-même encore et encore, on fait des <strong>sauts</strong> d'un point à l'autre de la courbe.</p>
+<p>Le secret d'Alice est un <strong>nombre de sauts</strong>. Ce qu'elle envoie, c'est le <strong>point d'arrivée</strong>. Bob fait de même. Chacun repart ensuite du point reçu et refait son propre nombre de sauts : ils arrivent au même point, comme les deux pots de peinture arrivaient à la même couleur. Ève voit passer les points d'arrivée, mais retrouver un nombre de sauts à partir d'un point d'arrivée est aussi difficile que retrouver un exposant à partir d'un reste.</p>
+<p>Pour l'ordinateur, la courbe n'est pas tracée avec des nombres à virgule : on calcule modulo un nombre premier, comme dans tout ce dossier. La belle courbe devient un nuage de points éparpillés, sans ordre apparent. Le programme en bas de la page affiche les points de la courbe <span class="m">y</span>² = <span class="m">x</span>³ + 7, modulo 17.</p>
+<aside class="contexte"><strong>Dans ton téléphone.</strong> L'intérêt des courbes, c'est leur sobriété : une clé de 256 bits sur une courbe protège à peu près autant qu'un échange de Diffie et Hellman avec des nombres de plus de neuf cents chiffres. Les calculs sont plus rapides et les messages plus courts. Aujourd'hui, quand ton navigateur affiche un cadenas, l'échange de clé passe presque toujours par une courbe, le plus souvent Curve25519. Publiée en 2006 par Daniel Bernstein, elle doit son nom à son nombre premier : 2<sup>255</sup> − 19.</aside>
+<aside class="legende"><strong>Histoire ou légende ?</strong> Une courbe, ce sont des paramètres, et l'on peut se demander qui les a choisis. En 2006, l'institut américain des normes publie un générateur de nombres aléatoires fondé sur une courbe elliptique. Dès 2007, deux chercheurs de Microsoft montrent que celui qui a choisi ses points de départ pourrait s'être gardé une porte dérobée, et prévoir les nombres « aléatoires ». En 2013, des documents révélés par Edward Snowden laissent penser que l'agence de renseignement américaine, la NSA, avait poussé ce générateur. Il est retiré en 2014. Depuis, on préfère les courbes dont chaque paramètre est justifié publiquement : Kerckhoffs n'aurait pas dit mieux.</aside>`,
+        code: `p = 17
+# Les points de la courbe y² = x³ + 7, modulo 17
+for x in range(p):
+    for y in range(p):
+        if (y * y - x ** 3 - 7) % p == 0:
+            print("(", x, ";", y, ")")
+` },
+      { t: "qcm", numero: 10, titre: "Ce qu'Alice garde pour elle",
+        q: "Dans l'échange sur une courbe elliptique, qu'est-ce qu'Alice garde secret ?",
+        choix: ["L'équation de la courbe", "Le point de départ G", "Son nombre de sauts", "Son point d'arrivée"], bon: 2,
+        retours: ["L'équation est publique : Bob et Ève la connaissent aussi.", "Le point de départ est connu de tous, comme le nombre g dans l'échange avec les puissances.", null, "C'est justement ce qu'elle envoie à Bob, sous les yeux d'Ève."],
+        expl: "Le nombre de sauts joue le rôle de l'exposant secret a. Tout le reste est public : c'est encore le principe de Kerckhoffs." },
+      { t: "qcm", numero: 11, titre: "Pourquoi une courbe ?",
+        q: "Pourquoi les courbes elliptiques ont-elles remplacé les grands nombres premiers dans la plupart des échanges de clé ?",
+        choix: ["Parce qu'elles résistent à un ordinateur quantique.", "Parce qu'à sécurité égale, leurs clés sont bien plus courtes et les calculs plus rapides.", "Parce que les espions ne connaissent pas leur équation."], bon: 1,
+        retours: ["Non : l'algorithme de Shor les casse elles aussi. Tu le verras dans la dernière partie.", null, "L'équation est publique, comme toute la méthode."],
+        expl: "Une clé de 256 bits sur une courbe vaut à peu près 3 072 bits avec les nombres premiers : elle est douze fois plus courte. Pour un téléphone qui ouvre des dizaines de connexions par minute, cela compte." },
       { t: "lecon", synthese: true, titre: "Fiche du dossier",
         texte: `<p><strong>Le problème.</strong> Tous les chiffres anciens exigent une clé partagée en secret avant le premier message.</p>
 <p><strong>La solution.</strong> Alice envoie <span class="m">g</span><sup><span class="m">a</span></sup> mod <span class="m">p</span>, Bob envoie <span class="m">g</span><sup><span class="m">b</span></sup> mod <span class="m">p</span>. Chacun élève le nombre reçu à la puissance de son secret : tous deux obtiennent <span class="m">g</span><sup><span class="m">ab</span></sup> mod <span class="m">p</span>.</p>
 <p><strong>Pourquoi cela tient.</strong> Calculer une puissance modulaire est rapide. Retrouver l'exposant à partir du résultat est hors de portée quand les nombres sont grands.</p>
 <p><strong>La limite.</strong> L'échange ne prouve pas l'identité de celui avec qui on le fait.</p>
+<p><strong>La version moderne.</strong> Le même échange sur les points d'une courbe elliptique (Koblitz et Miller, 1985). Le secret est un nombre de sauts ; à sécurité égale, les clés sont bien plus courtes.</p>
 <p><strong>Le contexte.</strong> Diffie et Hellman, Stanford, 1976. Travaux antérieurs et secrets d'Ellis, Cocks et Williamson au Royaume-Uni.</p>
-<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer le problème de la distribution des clés</li><li>refaire l'échange avec de petits nombres</li><li>calculer une puissance modulaire</li><li>dire ce qu'Ève voit, et ce qui lui manque</li></ul>` },
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer le problème de la distribution des clés</li><li>refaire l'échange avec de petits nombres</li><li>calculer une puissance modulaire</li><li>dire ce qu'Ève voit, et ce qui lui manque</li><li>expliquer le principe de l'échange sur une courbe elliptique</li></ul>` },
     ] },
   ]
 }];

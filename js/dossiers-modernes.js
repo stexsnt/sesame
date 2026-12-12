@@ -86,14 +86,15 @@ rsa: {
     { t: "lecon", titre: "Cent dollars et quarante millions de milliards d'années",
       texte: `<p>En août 1977, le journaliste Martin Gardner présente RSA dans la revue <em>Scientific American</em>. Les trois chercheurs y lancent un défi : un message chiffré avec une clé de 129 chiffres, et cent dollars pour qui le lira. Rivest estime qu'il faudrait quarante millions de milliards d'années pour factoriser un nombre de cette taille.</p>
 <p>Il en a fallu dix-sept. En avril 1994, environ six cents volontaires de plus de vingt pays, reliés par Internet, viennent à bout du nombre après huit mois de calcul. Le message caché était une phrase absurde, où il était question de mots magiques et d'un gypaète délicat. En 2015, le même calcul a été refait en une journée, pour une trentaine de dollars de location d'ordinateurs.</p>
+<p>Le record public a continué de monter : 829 bits, soit 250 chiffres, en 2020. Puis, en septembre 2026, deux records tombent à seize jours d'écart, 862 bits puis 896 bits (270 chiffres). Les deux équipes se sont fait aider par des intelligences artificielles, qui ont écrit et organisé les calculs sur des centaines de cartes graphiques. Aucune méthode mathématique nouvelle : seulement des programmes mieux faits et des machines plus nombreuses. Une clé courante de 2 048 bits demanderait encore des dizaines de milliards de fois plus de travail.</p>
 <p>RSA n'est pas cassé pour autant : il suffit d'allonger les clés. Mais l'histoire rappelle qu'un chiffre fondé sur la difficulté d'un calcul n'est sûr que tant que personne ne calcule mieux.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Comme pour Diffie et Hellman, les services britanniques étaient passés par là. En 1973, le jeune mathématicien Clifford Cocks avait trouvé le même système, en une soirée dit-on, pour le service du chiffre. Son travail est resté secret jusqu'en 1997.</aside>
-<aside class="contexte"><strong>Dans ton téléphone.</strong> RSA est lent : on ne s'en sert pas pour chiffrer une vidéo. On l'utilise pour deux tâches courtes et décisives : transmettre une clé, et signer.</aside>` },
+<aside class="contexte"><strong>Dans ton téléphone.</strong> RSA est lent : on ne s'en sert pas pour chiffrer une vidéo. On l'utilise pour deux tâches courtes et décisives : transmettre une clé, et signer. Et de plus en plus, ce sont les courbes elliptiques qui s'en chargent : à sécurité égale, leurs clés sont douze fois plus courtes.</aside>` },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Le principe.</strong> Deux clés : une publique pour chiffrer, une privée pour déchiffrer.</p>
 <p><strong>Les calculs.</strong> Bob choisit deux nombres premiers <span class="m">p</span> et <span class="m">q</span>, publie <span class="m">n</span> = <span class="m">pq</span> et <span class="m">e</span>. Alice envoie <span class="m">m</span><sup><span class="m">e</span></sup> mod <span class="m">n</span>. Bob calcule la puissance <span class="m">d</span> du nombre reçu.</p>
 <p><strong>Pourquoi cela tient.</strong> Pour trouver <span class="m">d</span>, il faut <span class="m">p</span> et <span class="m">q</span>, donc factoriser <span class="m">n</span>.</p>
-<p><strong>Le contexte.</strong> Rivest, Shamir et Adleman, MIT, 1977. Clifford Cocks, 1973, en secret. Défi de 129 chiffres résolu en 1994.</p>
+<p><strong>Le contexte.</strong> Rivest, Shamir et Adleman, MIT, 1977. Clifford Cocks, 1973, en secret. Défi de 129 chiffres résolu en 1994. Record public en 2026 : 896 bits, avec l'aide de l'intelligence artificielle.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer clé publique et clé privée</li><li>chiffrer et déchiffrer avec de petits nombres</li><li>expliquer le rôle de la factorisation</li><li>dire pourquoi la taille des clés augmente avec le temps</li></ul>` },
   ] },
 
@@ -331,7 +332,7 @@ shor: {
       q: "Parmi ces systèmes, lequel ne craint pas l'algorithme de Shor ?",
       choix: ["RSA", "L'échange de Diffie et Hellman", "Le masque jetable"], bon: 2,
       retours: ["RSA repose sur la factorisation, que Shor résout.", "La recherche d'un exposant se ramène aussi à une recherche de période : Shor la résout.", null],
-      expl: "Le masque jetable ne repose sur aucun calcul difficile : il n'y a rien à calculer plus vite. RSA et Diffie-Hellman, eux, tombent tous les deux." },
+      expl: "Le masque jetable ne repose sur aucun calcul difficile : il n'y a rien à calculer plus vite. RSA et Diffie-Hellman, eux, tombent tous les deux, y compris dans sa version sur courbe elliptique." },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>L'idée.</strong> Factoriser <span class="m">N</span> revient à trouver la période de la suite des puissances de <span class="m">a</span> modulo <span class="m">N</span>.</p>
 <p><strong>La méthode.</strong> Période <span class="m">r</span>, puis PGCD de <span class="m">N</span> avec <span class="m">a</span><sup><span class="m">r</span>/2</sup> − 1 et <span class="m">a</span><sup><span class="m">r</span>/2</sup> + 1.</p>
@@ -364,6 +365,7 @@ pqc: {
       items: [
         { txt: "RSA", cat: 0, expl: "Repose sur la factorisation." },
         { txt: "L'échange de Diffie et Hellman", cat: 0, expl: "Repose sur la recherche d'un exposant, qui se ramène aussi à une période." },
+        { txt: "L'échange sur une courbe elliptique", cat: 0, expl: "Retrouver un nombre de sauts se ramène, lui aussi, à une recherche de période." },
         { txt: "Le chiffre à clé secrète AES, avec une clé de 256 bits", cat: 1, expl: "Aucune période à exploiter. Un autre algorithme quantique accélère la force brute, mais doubler la longueur de la clé suffit à l'annuler." },
         { txt: "L'empreinte SHA-256", cat: 1, expl: "Même raisonnement : affaiblie en théorie, pas cassée." },
         { txt: "Le masque jetable", cat: 1, expl: "Aucun calcul ne peut rien contre lui." },
@@ -372,8 +374,10 @@ pqc: {
     { t: "lecon", titre: "De nouveaux problèmes difficiles",
       texte: `<p>Ce sont les outils à clé publique qui tombent. Il faut donc en construire de nouveaux, fondés sur des problèmes où chercher une période n'aide pas. La <strong>cryptographie post-quantique</strong> fonctionne sur les ordinateurs ordinaires : elle n'a besoin d'aucun photon.</p>
 <p>La piste principale s'appuie sur les <strong>réseaux</strong>. Imagine un quadrillage régulier de points. Sur une feuille, trouver le point du quadrillage le plus proche d'un endroit donné est facile. Dans un espace à plusieurs centaines de dimensions, avec un quadrillage décrit de façon tordue, plus personne ne sait le faire, pas même avec un ordinateur quantique. Du moins, personne n'a trouvé comment.</p>
-<p>En 2016, l'institut américain des normes lance un concours public. Soixante-neuf propositions arrivent du monde entier, et les chercheurs passent huit ans à tenter de les casser. Plusieurs tombent en route. Le 13 août 2024, trois normes sont publiées : une pour l'échange de clé et une pour la signature, fondées sur les réseaux, et une signature de secours fondée uniquement sur des empreintes. En mars 2025, un quatrième système est retenu en réserve, bâti sur d'autres mathématiques, au cas où les réseaux céderaient un jour.</p>
-<p>Aux États-Unis, le calendrier officiel prévoit de déconseiller RSA après 2030 et de l'interdire après 2035 dans les systèmes de l'État. Les grandes messageries et les navigateurs ont déjà commencé à combiner un échange classique et un échange post-quantique : il faudrait casser les deux.</p>` },
+<p>En 2016, l'institut américain des normes lance un concours public. Soixante-neuf propositions arrivent du monde entier, et les chercheurs passent huit ans à tenter de les casser. Plusieurs tombent en route. Le 13 août 2024, trois normes sont publiées : <strong>ML-KEM</strong> pour l'échange de clé et <strong>ML-DSA</strong> pour la signature, fondées sur les réseaux, et <strong>SLH-DSA</strong>, une signature de secours fondée uniquement sur des empreintes. En mars 2025, un quatrième système est retenu en réserve, bâti sur d'autres mathématiques, au cas où les réseaux céderaient un jour. D'où une exigence nouvelle pour les logiciels : pouvoir changer de chiffre rapidement, sans tout reconstruire. On appelle cela la <strong>crypto-agilité</strong>.</p>
+<p>En attendant, on ne mise pas tout sur les nouveaux venus. Les grandes messageries et les navigateurs font déjà un échange <strong>hybride</strong> : un échange classique sur une courbe elliptique et un échange post-quantique, en même temps. Pour lire la conversation, il faudrait casser les deux. En France, l'ANSSI, l'agence nationale de cybersécurité, recommande depuis 2022 cette association pendant toute la transition.</p>
+<p>Le calendrier se resserre. Aux États-Unis, les systèmes de l'État doivent cesser d'utiliser RSA et les courbes elliptiques après 2035, et il est déjà déconseillé de s'en servir après 2030 ; fin 2026, l'institut des normes a annoncé qu'il allait encore accélérer. Google a annoncé au même moment que Chrome cesserait, le 15 mars 2027, de faire confiance aux autorités de certification dont la clé repose sur la courbe P-256.</p>
+<aside class="contexte"><strong>À toi de vérifier.</strong> Dans Chrome sur ordinateur, ouvre les outils de développement (touche F12), onglet « Sécurité » (Security), sur un grand site. La connexion est souvent décrite avec un nom à rallonge : X25519MLKEM768. X25519, c'est l'échange de Diffie et Hellman sur la courbe Curve25519 ; ML-KEM-768, l'échange post-quantique fondé sur les réseaux. Les deux à la fois : c'est l'échange hybride.</aside>` },
     { t: "qcm", titre: "Pourquoi une réserve ?",
       q: "Pourquoi avoir retenu des systèmes fondés sur des mathématiques différentes, au lieu d'un seul ?",
       choix: ["Pour faire plaisir à tous les candidats.", "Parce qu'aucun n'est prouvé incassable : si une famille tombe, les autres prendront le relais.", "Parce que les ordinateurs ne savent pas tous faire les mêmes calculs."], bon: 1,
@@ -386,7 +390,8 @@ pqc: {
       texte: `<p><strong>La menace.</strong> « Récolter maintenant, déchiffrer plus tard » : ce qui est enregistré aujourd'hui sera lu quand la machine existera.</p>
 <p><strong>La règle.</strong> Si la durée du secret plus la durée du changement dépasse le délai avant la machine, il faut agir maintenant.</p>
 <p><strong>Ce qui tombe.</strong> RSA, Diffie et Hellman, et leurs signatures. Ce qui tient : les chiffres à clé secrète avec de longues clés, les empreintes, le masque jetable.</p>
-<p><strong>La réponse.</strong> La cryptographie post-quantique, fondée notamment sur les réseaux. Concours public de 2016 à 2024, premières normes le 13 août 2024.</p>
+<p><strong>La réponse.</strong> La cryptographie post-quantique, fondée notamment sur les réseaux. Concours public de 2016 à 2024, premières normes le 13 août 2024 : ML-KEM, ML-DSA, SLH-DSA.</p>
+<p><strong>La transition.</strong> Un échange hybride, classique et post-quantique à la fois, et des logiciels capables de changer de chiffre rapidement.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer « récolter maintenant, déchiffrer plus tard »</li><li>appliquer la règle des trois durées</li><li>dire quels outils sont menacés et lesquels tiennent</li><li>expliquer pourquoi plusieurs familles de systèmes ont été retenues</li></ul>` },
   ] },
 };
@@ -480,5 +485,8 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Période", c: "shor", d: "Plus petit exposant r tel que a puissance r ait pour reste 1 dans la division par N. La suite des puissances se répète tous les r rangs." },
   { t: "Récolter maintenant, déchiffrer plus tard", c: "pqc", d: "Stratégie d'un adversaire qui enregistre aujourd'hui des messages chiffrés pour les lire quand un ordinateur quantique existera." },
   { t: "Cryptographie post-quantique", c: "pqc", d: "Chiffres à clé publique conçus pour résister à un ordinateur quantique, mais qui fonctionnent sur des ordinateurs ordinaires. Premières normes en 2024." },
+  { t: "Échange hybride", c: "pqc", d: "Échange de clé qui combine un système classique, souvent une courbe elliptique, et un système post-quantique. Pour lire la conversation, il faudrait casser les deux." },
+  { t: "Crypto-agilité", c: "pqc", d: "Capacité d'un logiciel à changer rapidement de chiffre, sans tout reconstruire, le jour où l'un d'eux est cassé." },
+  { t: "ML-KEM", c: "pqc", d: "Échange de clé post-quantique fondé sur les réseaux, normalisé aux États-Unis le 13 août 2024 (norme FIPS 203). Ses cousins ML-DSA et SLH-DSA servent à signer." },
   { t: "Réseau euclidien", c: "pqc", d: "Quadrillage régulier de points dans un espace à très nombreuses dimensions. Y trouver le point le plus proche d'un endroit donné est un problème réputé difficile." },
 );
