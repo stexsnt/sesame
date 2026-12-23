@@ -351,14 +351,26 @@ function etapeLecon(z, c, i, e) {
   $("#compris", z).onclick = () => { const { gain } = reussir(c, i, 3); if (gain) { toast(`+${gain} XP`); if (avancement(c).fini) confettis(); } location.hash = suivant(c, i); };
 }
 
+/* Ordre d'affichage des choix d'une question, mélangé à chaque fois : la place ne doit pas donner la réponse.
+   On garde l'ordre écrit pour les nombres rangés et les réponses en oui ou non ; « les deux », « aucun », « autant »… restent à la fin. */
+function ordreChoix(choix) {
+  const ids = choix.map((x, k) => k), nb = choix.map(x => { const m = String(x).replace(/(\d)[\s\u00a0\u202f](?=\d{3})/g, "$1").replace(",", ".").match(/^\D{0,12}(-?\d+(?:\.\d+)?)/); return m ? +m[1] : NaN; });
+  const range = nb.every(x => !isNaN(x)) && (nb.every((x, k) => !k || x > nb[k - 1]) || nb.every((x, k) => !k || x < nb[k - 1]));
+  if (range || (choix.length === 2 && choix.every(x => /^(oui|non|vrai|faux)\b/i.test(x)))) return ids;
+  const fin = ids.filter(k => /^(les deux|les trois|aucune?\b|autant|toutes?\b|tous\b|ni l|on ne peut pas|impossible|pareil|la même)/i.test(choix[k])), t = ids.filter(k => !fin.includes(k));
+  for (let k = t.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [t[k], t[j]] = [t[j], t[k]]; }
+  return [...t, ...fin];
+}
+
 function etapeQcm(z, c, i, e) {
-  let essais = 0, fini = false; const bons = e.bons || [e.bon];
-  z.innerHTML = `<h1>${h(e.titre || e.q)}</h1>${e.titre ? `<p class="prose question">${h(e.q)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}<div class="choix">${e.choix.map((x, k) => `<button data-k="${k}">${h(x)}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+  let essais = 0, fini = false; const bons = e.bons || [e.bon]; let reste = bons.length;
+  z.innerHTML = `<h1>${h(e.titre || e.q)}</h1>${e.titre ? `<p class="prose question">${h(e.q)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}<div class="choix">${ordreChoix(e.choix).map(k => `<button data-k="${k}">${h(e.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
   $$(".choix button", z).forEach(b => b.onclick = () => {
     if (fini) return; essais++;
     const k = +b.dataset.k;
+    if (bons.includes(k) && --reste > 0) { essais--; b.classList.add("bon"); b.disabled = true; $(".retour-qcm", z).textContent = `Oui. Il reste ${reste} bonne${reste > 1 ? "s" : ""} réponse${reste > 1 ? "s" : ""} à trouver.`; return; }
     if (bons.includes(k)) {
-      fini = true; b.classList.add("bon"); $$(".choix button", z).forEach(x => x.disabled = x !== b);
+      fini = true; b.classList.add("bon"); $$(".choix button", z).forEach(x => x.disabled = !bons.includes(+x.dataset.k));
       $(".retour-qcm", z).textContent = "";
       bandeauSucces(z, c, i, Math.max(1, 4 - essais), e.expl);
     } else { b.classList.add("faux"); b.disabled = true; $(".retour-qcm", z).textContent = (e.retours && e.retours[k]) || "Ce n'est pas ça. Relis l'énoncé et réessaie."; }
@@ -449,7 +461,7 @@ function etapeQuiz(z, c, i, e) {
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
-    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${q.choix.map((x, k) => `<button data-k="${k}">${h(x)}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
     $$(".choix button", zq).forEach(b => b.onclick = () => {
       if (fait) return;
       if (+b.dataset.k === q.bon) {
@@ -467,7 +479,7 @@ function etapeQuiz(z, c, i, e) {
 }
 
 function etapeCode(z, c, i, e) {
-  const id = idEtape(c, i); let essais = 0, indices = 0, sol = false, occupe = false, revu = false;
+  const id = idEtape(c, i); let essais = 0, indices = 0, sol = false, occupe = false, revu = false, dernier = e.depart.trim();
   // Exercice déjà validé sans toutes ses étoiles : un autre jour, on repart du code de départ.
   const deja0 = S.faits[id], ancien = S.codes[id], aRefaire = deja0 && deja0.e < 3, repart = aRefaire && deja0.j !== aujourdhui();
   z.innerHTML = `<div class="duo">
@@ -493,7 +505,9 @@ function etapeCode(z, c, i, e) {
   if ($("#ancien", z)) $("#ancien", z).onclick = ev => { revu = true; ed.fixer(ancien); ev.currentTarget.outerHTML = " Ton programme est rechargé : cette fois-ci, les étoiles ne changeront pas."; };
   $("#sol", z).onclick = () => { sol = true; $(".indices", z).insertAdjacentHTML("beforeend", `<div class="indice"><strong>Une solution possible.</strong> Lis-la, comprends-la, puis réécris-la sans la copier.${blocCode(e.solution)}</div>`); $("#sol", z).hidden = true; };
   $("#verif", z).onclick = async () => {
-    if (occupe) return; occupe = true; essais++;
+    if (occupe) return; occupe = true;
+    // Un essai ne compte que si le programme a changé : trois clics sur « Vérifier » ne donnent pas la solution.
+    const change = ed.valeur().trim() !== dernier; if (change || !essais && S.codes[id] !== undefined && !repart) essais++; dernier = ed.valeur().trim();
     tests.innerHTML = ""; cons.innerHTML = `<p class="muet charge">Vérification en cours…</p>`;
     const r = await verifier(e, ed.valeur(), cons); occupe = false;
     if (!z.isConnected) return;
@@ -504,7 +518,7 @@ function etapeCode(z, c, i, e) {
       bandeauSucces(tests, c, i, revu ? 0 : sol ? 1 : essais === 1 && !indices ? 3 : 2);
       if (!dejaFini && PARCOURS.some(p => p.chapitres.includes(c)) && avancement(c).fini) confettis();
     } else {
-      tests.insertAdjacentHTML("afterbegin", `<p class="echec-titre">Pas encore. ${essais >= 3 ? "Un indice peut débloquer la situation." : "Lis le détail ci-dessous, corrige, puis vérifie à nouveau."}</p>`);
+      tests.insertAdjacentHTML("afterbegin", `<p class="echec-titre">Pas encore. ${!change ? "Ton programme n'a pas changé depuis la dernière vérification." : essais >= 3 ? "Un indice peut débloquer la situation." : "Lis le détail ci-dessous, corrige, puis vérifie à nouveau."}</p>`);
       if (essais >= 3 && !sol) $("#sol", z).hidden = false;
     }
   };
@@ -693,6 +707,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const afficherEtat = e => { const p = $("#etat-python"); p.dataset.etat = e; p.textContent = { repos: "Python se chargera au premier exercice de code", chargement: "Python se prépare…", pret: "Python est prêt", echec: "Python indisponible" }[e]; };
   Moteur.surEtat(afficherEtat); afficherEtat(Moteur.etat());   // Python démarre à la demande : voir Moteur.preparer
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Typographie : espaces insécables devant « ? ! : ; » et dans les grands nombres, sauf dans le code.
+  const insecables = n => {
+    if (n.nodeType === 3) {
+      if (!n.parentElement || n.parentElement.closest("code, pre, textarea, script, style, svg")) return;
+      const t = n.data.replace(/ (?=[?!:;»%])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
+      if (t !== n.data) n.data = t;
+    } else if (n.nodeType === 1) n.childNodes.forEach(insecables);
+  };
+  new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(insecables))).observe($("#app"), { childList: true, subtree: true });
   route();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dessinerSerpents);
 });

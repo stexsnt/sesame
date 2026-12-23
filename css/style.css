@@ -1209,3 +1209,6 @@ dialog.projection form { margin-top: 1.2rem; }
 :root:not([data-theme="clair"]) .ep-mac, :root:not([data-theme="clair"]) body[data-epoque="mac"] { --e: #F2A47C; }
 :root:not([data-theme="clair"]) .ep-pub, :root:not([data-theme="clair"]) body[data-epoque="pub"] { --e: #8AD0C8; }
 :root:not([data-theme="clair"]) .ep-dem, :root:not([data-theme="clair"]) body[data-epoque="dem"] { --e: #C2BCF4; }
+
+/* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
+code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
