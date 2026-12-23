@@ -31,8 +31,9 @@ const atbash = texte => texte.replace(/[A-Z]/g, c => String.fromCharCode(155 - c
 
 const MESSAGE_BRUTE = { clair: "RENDEZ VOUS AU VIEUX PONT A MINUIT", cle: 7 };
 const MESSAGE_FREQ = "LE SAVANT AL KINDI A COMPRIS QUE CHAQUE LANGUE A SES HABITUDES. EN FRANCAIS, LA LETTRE E REVIENT SANS CESSE, SUIVIE DE A, DE S ET DE I. IL SUFFIT DE COMPTER LES SIGNES DU MESSAGE SECRET : LE PLUS FREQUENT CACHE PRESQUE TOUJOURS LA LETTRE E. LES PETITS MOTS LE, LA, LES, DE, UN ET EST FONT LE RESTE. AUCUN ALPHABET MELANGE NE RESISTE A CETTE METHODE.";
-/* Message Enigma du dossier 2 : rotors I, II, III, réflecteur B, positions de départ A M D. */
-const MESSAGE_ENIGMA = { chiffre: "PPWRGMWIKRRVTKZFRIFUEOBMDDGL", mot: "WETTERBERICHT" };
+/* Message Enigma du dossier 2 : rotors I, II, III, réflecteur B, positions de départ D O S, bagues sur A, sans tableau de connexions.
+   Clair : DER WETTERBERICHT FUER DIE NACHT. Le quiz compte cinq positions possibles : tests/verifier.js le contrôle. */
+const MESSAGE_ENIGMA = { chiffre: "OREOANGGZERDTTYRDARLWQVGRHWF", mot: "WETTERBERICHT" };
 
 const PARCOURS = [
 {
@@ -74,7 +75,7 @@ const PARCOURS = [
         verdict: ["Tu avais parié que c'était impossible sans la clé : tu viens de prouver le contraire.", "Tu avais parié qu'il fallait un ordinateur très puissant : un diagramme et un peu de patience ont suffi.", "Tu avais parié sur le crayon et la patience : c'est exactement ce qu'il fallait."],
         expl: "Tu viens de décrypter un message protégé par des centaines de millions de milliards de milliards de clés, sans en essayer une seule. Le nombre de clés ne suffit pas à faire un bon chiffre : il faut aussi que le message chiffré ne laisse rien voir des habitudes de la langue." },
       { t: "lecon", titre: "Le savant de Bagdad",
-        texte: `<p>Cette méthode a un auteur. <strong>Al-Kindi</strong> naît vers 801 dans l'actuel Irak. À Bagdad, alors capitale d'un empire qui s'étend de l'Espagne à l'Inde, il travaille auprès des califes, traduit et commente les savants grecs, et écrit sur la médecine, l'astronomie, les mathématiques, la musique.</p>
+        texte: `<p>Cette méthode a un auteur. <strong>Al-Kindi</strong> naît vers 801 dans l'actuel Irak. À Bagdad, alors capitale d'un empire qui va de l'Afrique du Nord aux portes de l'Inde, il travaille auprès des califes, traduit et commente les savants grecs, et écrit sur la médecine, l'astronomie, les mathématiques, la musique.</p>
 <p>Vers 850, il rédige un court traité sur le déchiffrement des messages secrets. On y trouve la plus ancienne description connue de ce que tu viens de faire : compter les signes du message, compter les lettres d'un long texte ordinaire dans la même langue, et faire correspondre les plus fréquents entre eux. C'est l'<strong>analyse des fréquences</strong>.</p>
 <aside class="contexte"><strong>Pourquoi à Bagdad ?</strong> Les savants de l'époque étudient la langue arabe avec une précision nouvelle : ils comptent les mots et les lettres du Coran pour en dater et en authentifier les passages. Compter les lettres d'un texte n'a rien d'étrange pour eux. Il restait à avoir l'idée de s'en servir contre un message chiffré.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Nous ne connaissons le chiffre de César que par Suétone, qui écrit plus d'un siècle et demi après sa mort ; rien ne dit qu'il s'en servait souvent. Quant au traité d'al-Kindi, il était considéré comme perdu : un exemplaire a été retrouvé en 1987 dans des archives d'Istanbul. Il a donc fallu attendre la fin du XX<sup>e</sup> siècle pour savoir à qui attribuer la méthode.</aside>` },
@@ -104,7 +105,7 @@ const PARCOURS = [
     return resultat
 `,
         tests: [{ appels: [["cesar('ROME', 3)", "'URPH'"], ["cesar('AVE CESAR', 3)", "'DYH FHVDU'"], ["cesar('XYZ', 3)", "'ABC'"], ["cesar('URPH', -3)", "'ROME'"]] }],
-        indices: ["Le nouveau rang est (rang + cle) % 26.", "La nouvelle lettre est chr(65 + nouveau).", "Pour déchiffrer, il suffit d'appeler la fonction avec la clé opposée : c'est le dernier test."] },
+        indices: ["Avec la clé 3, quel est le nouveau rang de A ? Et celui de Y, sachant qu'on repart de 0 après 25 ?", "Tu as un rang, tu veux une lettre : quelle fonction de l'énoncé fait ce passage, et avec quel nombre de départ ?", "Pourquoi le dernier test, avec la clé −3, redonne-t-il ROME ?"] },
       { t: "code", titre: "La lettre la plus fréquente", d: 2,
         caches: ["lettre_frequente('BANANE')", "lettre_frequente('ZZ TOP')", "lettre_frequente('UN ELEVE REVEUR')"],
         enonce: `<p>Premier geste d'al-Kindi : compter. Écris la fonction <code>lettre_frequente(texte)</code> qui renvoie la lettre de A à Z la plus présente dans un texte en majuscules. Les tests n'utilisent que des textes où une lettre domine nettement.</p>`,
@@ -127,7 +128,7 @@ const PARCOURS = [
     return meilleure
 `,
         tests: [{ appels: [["lettre_frequente('LE GENERAL DEMANDE DES RENFORTS')", "'E'"], ["lettre_frequente('ABRACADABRA')", "'A'"], ["lettre_frequente('AT VTCTGPA STBPCST STH GTCUDGIH')", "'T'"]] }],
-        indices: ["Si nombre est plus grand que record, on a trouvé mieux.", "Dans ce cas, il faut mettre à jour à la fois record et meilleure."] },
+        indices: ["À quelle condition la lettre examinée bat-elle le record ?", "Quand un record tombe, combien de variables faut-il mettre à jour ?"] },
       { t: "lecon", synthese: true, titre: "Fiche du dossier",
         texte: `<p><strong>Chiffrer.</strong> César décale l'alphabet d'un nombre fixe de rangs : 25 clés seulement. La substitution mélange tout l'alphabet : environ 4 × 10<sup>26</sup> clés.</p>
 <p><strong>Casser.</strong> César tombe à la force brute, en essayant toutes les clés. La substitution tombe à l'analyse des fréquences : la lettre chiffrée la plus fréquente cache très probablement le E.</p>
@@ -150,7 +151,7 @@ const PARCOURS = [
         texte: `<p>L'analyse des fréquences a une faiblesse : elle suppose qu'une lettre claire est toujours remplacée par la même lettre chiffrée. Il suffit donc de changer d'alphabet en cours de route. C'est l'idée des chiffres dits polyalphabétiques, connus depuis la Renaissance, mais pénibles à utiliser à la main.</p>
 <p>En 1918, l'ingénieur allemand Arthur Scherbius dépose le brevet d'une machine qui fait ce travail toute seule. Il l'appelle <strong>Enigma</strong>. Elle ressemble à une machine à écrire, avec un clavier et, au-dessus, vingt-six petites lampes.</p>
 <p>On appuie sur une touche : un courant électrique traverse trois <strong>rotors</strong>, des roues câblées qui remplacent chacune une lettre par une autre, puis un <strong>réflecteur</strong> qui le renvoie à travers les rotors par un autre chemin. Une lampe s'allume : c'est la lettre chiffrée.</p>
-<p>Et à chaque frappe, le rotor de droite avance d'un cran. Le chemin du courant change : la même touche n'allume plus la même lampe. L'armée allemande adopte la machine à partir de 1926 et lui ajoute un <strong>tableau de connexions</strong>, des câbles qui échangent des lettres deux à deux avant l'entrée dans les rotors.</p>` },
+<p>Et à chaque frappe, le rotor de droite avance d'un cran. Le chemin du courant change : la même touche n'allume plus la même lampe. La marine allemande adopte la machine en 1926, l'armée de terre en 1928. En 1930, on lui ajoute un <strong>tableau de connexions</strong>, des câbles qui échangent des lettres deux à deux avant l'entrée dans les rotors.</p>` },
       { t: "quiz", titre: "Prends les commandes", widget: "enigma",
         intro: "Voici une Enigma à trois rotors, câblée comme celle de l'armée allemande (rotors I, II et III, réflecteur B). Règle les rotors sur A A A, puis tape sur les touches.",
         questions: [
@@ -160,7 +161,7 @@ const PARCOURS = [
           { q: "Essaie autant que tu veux : une lettre peut-elle être chiffrée en elle-même, par exemple A qui donnerait A ?", choix: ["Oui, de temps en temps", "Non, jamais"], bon: 1, expl: "Jamais. Le réflecteur renvoie toujours le courant par un autre fil que celui par lequel il est arrivé. Retiens ce détail : c'est par là qu'Enigma sera attaquée." },
         ] },
       { t: "lecon", titre: "Combien de réglages ?",
-        texte: `<p>Pour lire un message, il faut régler sa machine exactement comme celle de l'expéditeur. Le réglage du jour est la clé. À partir de la fin de 1938, il comporte trois choix :</p>
+        texte: `<p>Pour lire un message, il faut régler sa machine exactement comme celle de l'expéditeur. Le réglage du jour est la clé. À la veille de la guerre, en 1939, il comporte trois choix principaux :</p>
 <ul>
 <li><strong>Trois rotors parmi cinq, dans un certain ordre</strong> : 5 × 4 × 3 = 60 possibilités ;</li>
 <li><strong>La position de départ de chaque rotor</strong> : 26 × 26 × 26 = 17 576 possibilités ;</li>
@@ -168,7 +169,8 @@ const PARCOURS = [
 </ul>
 <p>On multiplie :</p>
 <p class="formule">60 × 17 576 × 150 738 274 937 250 = 158 962 555 217 826 360 000</p>
-<p>Environ 159 milliards de milliards de réglages. Le commandement allemand en conclut qu'Enigma est inviolable. Il commet l'erreur que tu connais déjà : confondre le nombre de clés et la sécurité.</p>` },
+<p>Environ 159 milliards de milliards de réglages. Le commandement allemand en conclut qu'Enigma est inviolable. Il commet l'erreur que tu connais déjà : confondre le nombre de clés et la sécurité.</p>
+<p class="muet">On laisse ici de côté un quatrième réglage, celui des bagues des rotors.</p>` },
       { t: "qcm", titre: "Le défaut",
         q: "Sur Enigma, une lettre n'est jamais chiffrée en elle-même. Pour la sécurité de la machine, est-ce une qualité ou un défaut ?",
         choix: ["Une qualité : le message chiffré ne ressemble jamais au message clair.", "Un défaut : cela donne à l'adversaire une information sur le message clair.", "Cela ne change rien."], bon: 1,
@@ -185,7 +187,7 @@ const PARCOURS = [
         texte: `<p>La première victoire est polonaise. En décembre 1932, <strong>Marian Rejewski</strong>, vingt-sept ans, reconstitue le câblage des rotors par un raisonnement mathématique sur les permutations, aidé par des documents qu'un employé allemand a vendus aux services français. Avec <strong>Jerzy Różycki</strong> et <strong>Henryk Zygalski</strong>, il lit les messages allemands pendant des années.</p>
 <p>En juillet 1939, cinq semaines avant l'invasion de leur pays, les Polonais réunissent Français et Britanniques près de Varsovie et leur donnent tout : leurs méthodes, leurs machines, des copies d'Enigma.</p>
 <p>Les Britanniques installent leur centre de décryptage à <strong>Bletchley Park</strong>, au nord de Londres. Alan Turing et Gordon Welchman y conçoivent une nouvelle « bombe », fondée sur les mots probables. À la fin de la guerre, près de dix mille personnes y travaillent, en majorité des femmes, et lisent chaque jour des milliers de messages.</p>
-<aside class="contexte"><strong>Un secret de trente ans.</strong> Après 1945, tout est détruit ou classé. Les anciens de Bletchley Park ne disent rien, pas même à leur famille. Le public n'apprend l'affaire qu'en 1974.</aside>
+<aside class="contexte"><strong>Un secret de trente ans.</strong> Après 1945, tout est détruit ou classé. Les anciens de Bletchley Park ne disent rien, pas même à leur famille. Le grand public ne découvre l'affaire qu'en 1973 et 1974, dans les livres de deux anciens, un Français et un Britannique.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> « Turing a cassé Enigma » : la phrase oublie les Polonais, qui l'ont fait sept ans avant lui, et les milliers de personnes de Bletchley Park. On lit aussi que ce travail a raccourci la guerre de deux ans : c'est l'estimation d'un historien britannique, impossible à vérifier. Enfin, Enigma n'a pas été vaincue par ses seuls défauts : les opérateurs allemands ont beaucoup aidé, avec leurs messages stéréotypés et leurs réglages paresseux.</aside>` },
       { t: "code", titre: "Un chiffre qui tourne", d: 2,
         caches: ["cesar_tournant('AAAAAA', 0)", "cesar_tournant('SOS', 5)", "cesar_tournant('YYYY', 1)"],
@@ -207,7 +209,7 @@ const PARCOURS = [
     return resultat
 `,
         tests: [{ appels: [["cesar_tournant('AAAA', 1)", "'BCDE'"], ["cesar_tournant('ENIGMA', 0)", "'EOKJQF'"], ["cesar_tournant('ZZZ', 1)", "'ABC'"]] }],
-        indices: ["Après chaque lettre, la clé doit augmenter de 1.", "cle = cle + 1, à l'intérieur de la boucle."] },
+        indices: ["Déroule AAAA avec la clé 1 : quelle est la valeur de cle à chaque lettre ?", "Où placer l'instruction qui change la clé : avant la boucle, dedans ou après ?"] },
       { t: "lecon", synthese: true, titre: "Fiche du dossier",
         texte: `<p><strong>Chiffrer.</strong> Enigma change d'alphabet à chaque lettre grâce à des rotors qui tournent. Le réglage du jour (rotors, positions, câbles) est la clé : environ 159 milliards de milliards de possibilités.</p>
 <p><strong>Casser.</strong> Une lettre n'est jamais chiffrée en elle-même. En devinant un mot du message, on élimine des positions, puis des machines essaient les réglages restants.</p>
@@ -245,7 +247,7 @@ const PARCOURS = [
 <p>On choisit un nombre premier <span class="m">p</span> et un nombre <span class="m">g</span>, connus de tous. Pour « mélanger » un secret <span class="m">a</span>, on calcule <span class="m">g</span> à la puissance <span class="m">a</span>, puis on ne garde que le <strong>reste</strong> de la division par <span class="m">p</span>. On note :</p>
 <p class="formule"><span class="m">A</span> = <span class="m">g</span><sup><span class="m">a</span></sup> mod <span class="m">p</span></p>
 <p>Avec <span class="m">p</span> = 23 et <span class="m">g</span> = 5 : pour <span class="m">a</span> = 6, on calcule 5<sup>6</sup> = 15 625, puis le reste de la division par 23, qui vaut 8.</p>
-<p>Dans ce sens, le calcul est rapide, même avec des nombres de plusieurs centaines de chiffres. Dans l'autre sens, retrouver <span class="m">a</span> quand on connaît seulement 8, 5 et 23, il n'existe aucune méthode vraiment meilleure que d'essayer les exposants un par un. Les restes sautent d'une valeur à l'autre sans aucune régularité apparente.</p>
+<p>Dans ce sens, le calcul est rapide, même avec des nombres de plusieurs centaines de chiffres. Dans l'autre sens, retrouver <span class="m">a</span> quand on connaît seulement 8, 5 et 23, on ne connaît aucune méthode rapide. Avec de petits nombres, on essaie les exposants un par un ; avec de très grands nombres, même les meilleures méthodes sont hors de portée. Les restes sautent d'une valeur à l'autre sans aucune régularité apparente.</p>
 <p>Le programme ci-dessous affiche les premiers restes. Lance-le et cherche une logique.</p>`,
         code: `p = 23
 g = 5
@@ -261,7 +263,7 @@ for a in range(1, 12):
           { q: "Ève a vu passer p = 23, g = 5, 8 et 19. Que lui manque-t-il pour calculer le secret ?", choix: ["Rien : il suffit de multiplier 8 par 19.", "L'un des deux exposants secrets, a ou b.", "Le nombre p."], bon: 1, expl: "Sans a ni b, elle ne peut pas refaire le dernier calcul. Elle doit retrouver un exposant à partir d'un reste." },
         ] },
       { t: "manip", titre: "Dans la peau d'Ève", widget: "logarithme",
-        intro: `<p>Tu es Ève. Cette fois, <span class="m">p</span> = 467 et <span class="m">g</span> = 2. Tu as vu passer le nombre d'Alice. Retrouve son exposant secret : tu n'as pas d'autre moyen que d'essayer les exposants l'un après l'autre.</p>`,
+        intro: `<p>Tu es Ève. Cette fois, <span class="m">p</span> = 467 et <span class="m">g</span> = 2. Tu as vu passer le nombre d'Alice. Retrouve son exposant secret : le plus simple est d'essayer les exposants l'un après l'autre.</p>`,
         verdict: ["Tu avais parié qu'Ève saurait tout : elle a tout entendu, et le secret lui échappe quand même dès que les nombres sont grands.", "Tu avais parié sur une langue secrète : inutile. Ève connaît la méthode, et cela ne lui suffit pas.", "Tu avais parié qu'Alice et Bob y arriveraient même si Ève connaît leur méthode : c'est le résultat de Diffie et Hellman."],
         expl: "Avec un nombre premier à trois chiffres, quelques centaines d'essais suffisent. Les nombres utilisés en pratique ont plus de six cents chiffres : il y a plus d'exposants à essayer que d'atomes dans l'univers. Alice et Bob font un calcul rapide ; Ève fait face à un calcul qui dépasse la durée de vie du Soleil." },
       { t: "code", titre: "La puissance modulaire", d: 2,
@@ -282,7 +284,7 @@ for a in range(1, 12):
 `,
         tests: [{ appels: [["puissance_mod(5, 6, 23)", "8"], ["puissance_mod(5, 15, 23)", "19"], ["puissance_mod(19, 6, 23)", "2"], ["puissance_mod(2, 10, 1000)", "24"]] }],
         interdit: ["pow"],
-        indices: ["À chaque tour, resultat est multiplié par g.", "resultat = resultat * g % p"] },
+        indices: ["Calcule 5³ mod 23 à la main : quelles sont les deux opérations que tu répètes ?", "Quand faut-il prendre le reste pour que les nombres restent petits : à chaque tour, ou à la fin ?"] },
       { t: "lecon", titre: "1976, et un secret de vingt ans",
         texte: `<p>En novembre 1976, <strong>Whitfield Diffie</strong> et <strong>Martin Hellman</strong>, de l'université Stanford, publient un article au titre sobre : « Nouvelles directions en cryptographie ». Ils y décrivent l'échange que tu viens de faire, et posent une idée plus large : une clé peut avoir une partie publique, que l'on affiche, et une partie privée, que l'on garde.</p>
 <p>L'article fait l'effet d'une bombe. Pour la première fois, la recherche en cryptographie se fait au grand jour, dans les universités, et non plus seulement dans les services secrets. Aujourd'hui, une variante de cet échange a lieu chaque fois que ton navigateur affiche un cadenas.</p>
@@ -291,7 +293,7 @@ for a in range(1, 12):
       { t: "lecon", numero: 9, titre: "Le même échange, sur une courbe",
         texte: `<p>En 1985, deux mathématiciens, <strong>Neal Koblitz</strong> et <strong>Victor Miller</strong>, ont la même idée chacun de son côté : refaire l'échange de Diffie et Hellman, non plus avec des puissances, mais avec les points d'une <strong>courbe elliptique</strong>. C'est une courbe dont l'équation a la forme <span class="m">y</span>² = <span class="m">x</span>³ + <span class="m">ax</span> + <span class="m">b</span>.</p>
 <p>Sur une telle courbe, on sait combiner deux points pour en obtenir un troisième : la droite qui les relie recoupe la courbe en un autre point, que l'on retourne de l'autre côté de l'axe horizontal. En partant d'un point <span class="m">G</span> connu de tous, et en le combinant avec lui-même encore et encore, on fait des <strong>sauts</strong> d'un point à l'autre de la courbe.</p>
-<p>Le secret d'Alice est un <strong>nombre de sauts</strong>. Ce qu'elle envoie, c'est le <strong>point d'arrivée</strong>. Bob fait de même. Chacun repart ensuite du point reçu et refait son propre nombre de sauts : ils arrivent au même point, comme les deux pots de peinture arrivaient à la même couleur. Ève voit passer les points d'arrivée, mais retrouver un nombre de sauts à partir d'un point d'arrivée est aussi difficile que retrouver un exposant à partir d'un reste.</p>
+<p>Le secret d'Alice est un <strong>nombre de sauts</strong>. Ce qu'elle envoie, c'est le <strong>point d'arrivée</strong>. Bob fait de même. Chacun repart ensuite du point reçu et refait son propre nombre de sauts : ils arrivent au même point, comme les deux pots de peinture arrivaient à la même couleur. Ève voit passer les points d'arrivée, mais retrouver un nombre de sauts à partir d'un point d'arrivée est encore plus difficile que retrouver un exposant à partir d'un reste.</p>
 <p>Pour l'ordinateur, la courbe n'est pas tracée avec des nombres à virgule : on calcule modulo un nombre premier, comme dans tout ce dossier. La belle courbe devient un nuage de points éparpillés, sans ordre apparent. Le programme en bas de la page affiche les points de la courbe <span class="m">y</span>² = <span class="m">x</span>³ + 7, modulo 17.</p>
 <aside class="contexte"><strong>Dans ton téléphone.</strong> L'intérêt des courbes, c'est leur sobriété : une clé de 256 bits sur une courbe protège à peu près autant qu'un échange de Diffie et Hellman avec des nombres de plus de neuf cents chiffres. Les calculs sont plus rapides et les messages plus courts. Aujourd'hui, quand ton navigateur affiche un cadenas, l'échange de clé passe presque toujours par une courbe, le plus souvent Curve25519. Publiée en 2006 par Daniel Bernstein, elle doit son nom à son nombre premier : 2<sup>255</sup> − 19.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Une courbe, ce sont des paramètres, et l'on peut se demander qui les a choisis. En 2006, l'institut américain des normes publie un générateur de nombres aléatoires fondé sur une courbe elliptique. Dès 2007, deux chercheurs de Microsoft montrent que celui qui a choisi ses points de départ pourrait s'être gardé une porte dérobée, et prévoir les nombres « aléatoires ». En 2013, des documents révélés par Edward Snowden laissent penser que l'agence de renseignement américaine, la NSA, avait poussé ce générateur. Il est retiré en 2014. Depuis, on préfère les courbes dont chaque paramètre est justifié publiquement : Kerckhoffs n'aurait pas dit mieux.</aside>`,
@@ -337,7 +339,7 @@ const A_VENIR = [];
 const DEFIS = { id: "defis", titre: "Messages interceptés", resume: "", etapes: [
   { t: "reponse", titre: "Trois mots de César", ep: "sub", date: "47 av. J.-C.", origine: "Asie Mineure", d: 1,
     accroche: "Une phrase célèbre, une clé inconnue.",
-    enonce: `<p>Après une victoire éclair, César aurait envoyé au Sénat un message de trois mots. Le voici, chiffré à sa manière, mais pas avec sa clé habituelle :</p><p class="chiffre">${cz("VENI VIDI VICI", 11)}</p><p><strong>Quelle clé a servi à chiffrer ce message ?</strong></p>`,
+    enonce: `<p>Après une victoire éclair, César l'aurait annoncée en trois mots à un ami de Rome. Les voici, chiffrés à sa manière, mais pas avec sa clé habituelle :</p><p class="chiffre">${cz("VENI VIDI VICI", 11)}</p><p><strong>Quelle clé a servi à chiffrer ce message ?</strong></p>`,
     reponse: 11, indices: ["Les trois mots commencent par la même lettre, et deux d'entre eux se terminent par la même.", "Le message clair est en latin : VENI VIDI VICI.", "V est la 22e lettre de l'alphabet, G la 7e. De V à G, en repartant de A après Z, on avance de combien de rangs ?"],
     expl: "V devient G : on avance de 11 rangs (de 22 à 33, soit 7 après avoir retiré 26). Le message clair est VENI VIDI VICI, « je suis venu, j'ai vu, j'ai vaincu »." },
   { t: "reponse", titre: "Le convoi", ep: "sub", date: "exercice", origine: "Message intercepté", d: 1,
@@ -381,5 +383,5 @@ const DEFIS = { id: "defis", titre: "Messages interceptés", resume: "", etapes:
     return clair
 `,
     tests: [{ appels: [[`decrypte('${cz("LE GENERAL DEMANDE DES RENFORTS", 5)}')`, "'LE GENERAL DEMANDE DES RENFORTS'"], [`decrypte('${cz("RENDEZ VOUS DERRIERE LE THEATRE", 17)}')`, "'RENDEZ VOUS DERRIERE LE THEATRE'"], ["decrypte('ELEVE')", "'ELEVE'"]] }],
-    indices: ["texte.count(lettre) compte les apparitions d'une lettre.", "Si la lettre la plus fréquente est J, la clé est le nombre de rangs entre E et J : (ord('J') - ord('E')) % 26.", "Pour déchiffrer, on recule de cle rangs : (rang - cle) % 26."] },
+    indices: ["Tu as déjà cherché la lettre la plus fréquente dans le dossier César. Qu'est-ce que texte.count(lettre) compte ?", "Si la lettre la plus fréquente est J et qu'elle remplace E, de combien de rangs a-t-on avancé ? Et si c'est B ?", "Pour déchiffrer, dans quel sens faut-il décaler ? Que fait % 26 quand on descend sous 0 ?"] },
 ] };

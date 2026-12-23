@@ -65,7 +65,7 @@ rsa: {
 `,
       tests: [{ appels: [["plus_petit_facteur(33)", "3"], ["plus_petit_facteur(221)", "13"], ["plus_petit_facteur(8633)", "89"], ["plus_petit_facteur(97)", "97"]] }],
       requis: ["while"],
-      indices: ["La boucle continue tant que n % d != 0.", "Dans la boucle : d = d + 1."] },
+      indices: ["À quoi reconnaît-on que d ne divise pas n ?", "Si d ne convient pas, quel nombre essayer ensuite ? La boucle s'arrête-t-elle toujours ?"] },
     { t: "code", titre: "La clé privée", d: 2,
       caches: ["cle_privee(3, 40)", "cle_privee(7, 60)", "cle_privee(17, 3120)"],
       enonce: `<p>Bob connaît <span class="m">e</span> et le nombre (<span class="m">p</span> − 1)(<span class="m">q</span> − 1), noté ici <code>phi</code>. Écris la fonction <code>cle_privee(e, phi)</code> qui renvoie le plus petit <span class="m">d</span> positif tel que <span class="m">e</span> × <span class="m">d</span> ait pour reste 1 dans la division par <code>phi</code>.</p>`,
@@ -82,7 +82,7 @@ rsa: {
 `,
       tests: [{ appels: [["cle_privee(3, 20)", "7"], ["cle_privee(7, 40)", "23"], ["cle_privee(5, 96)", "77"]] }],
       requis: ["while"],
-      indices: ["On essaie d = 1, 2, 3… jusqu'à ce que e * d % phi vaille 1.", "while e * d % phi != 1:"] },
+      indices: ["Avec e = 3 et phi = 20, calcule le reste de e × d pour d = 1, 2, 3… Quand t'arrêtes-tu ?", "Tant que ce reste n'est pas le bon, que fait-on de d ?"] },
     { t: "lecon", titre: "Cent dollars et quarante millions de milliards d'années",
       texte: `<p>En août 1977, le journaliste Martin Gardner présente RSA dans la revue <em>Scientific American</em>. Les trois chercheurs y lancent un défi : un message chiffré avec une clé de 129 chiffres, et cent dollars pour qui le lira. Rivest estime qu'il faudrait quarante millions de milliards d'années pour factoriser un nombre de cette taille.</p>
 <p>Il en a fallu dix-sept. En avril 1994, environ six cents volontaires de plus de vingt pays, reliés par Internet, viennent à bout du nombre après huit mois de calcul. Le message caché était une phrase absurde, où il était question de mots magiques et d'un gypaète délicat. En 2015, le même calcul a été refait en une journée, pour une trentaine de dollars de location d'ordinateurs.</p>
@@ -122,7 +122,7 @@ hachage: {
     { t: "lecon", titre: "Les empreintes vieillissent aussi",
       texte: `<p>Une fonction de hachage est sûre tant que personne ne sait fabriquer de collision. L'histoire récente montre que cela ne dure pas toujours.</p>
 <ul><li><strong>MD5</strong>, très utilisée dans les années 1990, tombe en 2004 : l'équipe de la chercheuse chinoise Wang Xiaoyun présente des collisions.</li><li><strong>SHA-1</strong>, norme américaine de 1995, est fragilisée dès 2005 par la même équipe. En février 2017, des chercheurs de Google et d'un institut d'Amsterdam publient deux fichiers PDF différents qui ont exactement la même empreinte SHA-1.</li><li><strong>SHA-256</strong> et ses cousines tiennent toujours.</li></ul>
-<aside class="contexte"><strong>Ton mot de passe.</strong> Un site sérieux ne garde pas ton mot de passe. Il n'en garde que l'empreinte. Quand tu te connectes, il calcule l'empreinte de ce que tu tapes et compare. Si sa base est volée, le voleur n'obtient que des empreintes. Il peut encore essayer des millions de mots de passe courants et comparer : c'est pourquoi « 123456 » ne protège rien.</aside>` },
+<aside class="contexte"><strong>Ton mot de passe.</strong> Un site sérieux ne garde pas ton mot de passe. Il n'en garde qu'une empreinte. Quand tu te connectes, il calcule l'empreinte de ce que tu tapes et compare. Si sa base est volée, le voleur n'obtient que des empreintes. Il peut encore essayer des millions de mots de passe courants et comparer : c'est pourquoi « 123456 » ne protège rien. Pour le ralentir, les sites utilisent des fonctions volontairement lentes, et ajoutent à chaque mot de passe quelques caractères tirés au hasard, le <em>sel</em> : deux personnes qui ont le même mot de passe n'ont pas la même empreinte.</aside>` },
     { t: "lecon", titre: "Signer avec sa clé privée",
       texte: `<p>RSA a une propriété remarquable : les deux clés peuvent s'utiliser dans l'autre sens. Ce qui a été transformé avec la clé <strong>privée</strong> se défait avec la clé <strong>publique</strong>.</p>
 <p>Cela ne cache rien, puisque tout le monde a la clé publique. Mais cela <strong>prouve</strong> quelque chose : seul le détenteur de la clé privée a pu produire ce résultat. C'est une <strong>signature</strong>.</p>
@@ -154,7 +154,7 @@ hachage: {
     return somme % 100
 `,
       tests: [{ appels: [["empreinte('BAC')", "6"], ["empreinte('CAB')", "6"], ["empreinte('SESAME OUVRE TOI')", "87"]] }],
-      indices: ["Le rang d'une lettre est ord(lettre) - 64.", "somme = somme + ord(lettre) - 64"] },
+      indices: ["ord(\"A\") vaut 65, et A doit valoir 1 : que faut-il retirer ?", "Comment ajouter ce rang à la somme déjà calculée ?"] },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>L'empreinte.</strong> Un résumé de taille fixe. Même texte, même empreinte ; une lettre changée, tout change ; pas de retour en arrière ; pas de collision connue.</p>
 <p><strong>La signature.</strong> L'empreinte du message, transformée avec la clé privée. Tout le monde peut la vérifier avec la clé publique.</p>
@@ -165,14 +165,15 @@ hachage: {
 
 https: {
   id: "https", an: 1995, date: "de 1995 à aujourd'hui", lieu: "Dans ton navigateur", court: "Le cadenas du navigateur", niveau: "Dès la Seconde, SNT",
-  titre: "Le cadenas du navigateur", resume: "Tout ce que tu as appris, assemblé en une demi-seconde",
+  titre: "Le cadenas du navigateur", resume: "Tout ce que tu as appris, assemblé en une fraction de seconde",
   accroche: "Chaque fois qu'une adresse commence par https, ton navigateur rejoue Diffie et Hellman, vérifie une signature et choisit un chiffre. Tu ne vois qu'un cadenas.",
   etapes: [
     { t: "lecon", titre: "Trois besoins, trois outils",
       texte: `<p>Tu te connectes au site de ton lycée, à une boutique, à ta banque. Entre ton appareil et le site, tes données traversent la box, les câbles de ton fournisseur d'accès, des dizaines de routeurs. À chaque étape, quelqu'un pourrait écouter ou modifier ce qui passe.</p>
 <p>Le protocole <strong>HTTPS</strong> répond à trois besoins. Tu connais déjà un outil pour chacun :</p>
 <ul><li><strong>L'authenticité</strong> : est-ce bien le vrai site ? Réponse : une <em>signature</em>.</li><li><strong>La confidentialité</strong> : personne d'autre ne doit lire. Réponse : un <em>échange de clé</em>, puis un <em>chiffre</em>.</li><li><strong>L'intégrité</strong> : rien ne doit être modifié en route. Réponse : une <em>empreinte</em>.</li></ul>
-<p>Le chiffre lui-même n'est ni RSA ni Diffie et Hellman, trop lents pour des pages entières. C'est un chiffre à <strong>clé secrète</strong>, lointain descendant d'Enigma : la même clé chiffre et déchiffre, et il traite des milliards de bits par seconde. Les outils à clé publique ne servent qu'au début, pour se présenter et se mettre d'accord sur cette clé.</p>` },
+<p>Le chiffre lui-même n'est ni RSA ni Diffie et Hellman, trop lents pour des pages entières. C'est un chiffre à <strong>clé secrète</strong>, lointain descendant d'Enigma : la même clé chiffre et déchiffre, et il traite des milliards de bits par seconde. Les outils à clé publique ne servent qu'au début, pour se présenter et se mettre d'accord sur cette clé.</p>
+<aside class="contexte"><strong>Où est passé le cadenas ?</strong> Si tu utilises Chrome, tu ne le vois plus dans la barre d'adresse : en 2023, il a été remplacé par une icône de réglages. Trop de gens prenaient le cadenas pour une garantie d'honnêteté, alors que presque tous les faux sites en affichaient un. Clique sur l'icône : le cadenas est toujours là, dans le menu.</aside>` },
     { t: "quiz", titre: "Une connexion au ralenti", widget: "cadenas",
       intro: "Fais défiler les quatre temps d'une connexion.",
       questions: [
@@ -184,12 +185,12 @@ https: {
     { t: "ordre", titre: "Les quatre temps", texte: true,
       q: "Remets les étapes d'une connexion HTTPS dans l'ordre.",
       lignes: ["Le navigateur dit bonjour et annonce les méthodes qu'il connaît.", "Le site envoie son certificat, que le navigateur vérifie.", "Les deux fabriquent une clé de session par un échange de Diffie et Hellman.", "Les pages circulent, chiffrées avec la clé de session."],
-      expl: "Se présenter, prouver son identité, se mettre d'accord sur une clé, parler." },
+      expl: "Se présenter, prouver son identité, se mettre d'accord sur une clé, parler. C'est l'ordre du principe. Dans la version récente du protocole (TLS 1.3), les deux échangent leurs nombres dès le bonjour, et le certificat voyage déjà chiffré : on gagne un aller-retour." },
     { t: "tri", titre: "Ce que voit celui qui écoute",
       q: "Tu es connecté en HTTPS sur le Wi-Fi d'un café. Quelqu'un écoute tout ce qui passe. Que voit-il ?",
       categories: ["Il le voit", "Il ne le voit pas"],
       items: [
-        { txt: "Le nom du site que tu visites", cat: 0, expl: "Le bonjour n'est pas chiffré, et l'adresse du serveur est visible." },
+        { txt: "Le nom du site que tu visites", cat: 0, expl: "En général, le bonjour n'est pas chiffré, et l'adresse du serveur est visible. Une extension récente commence à cacher le nom." },
         { txt: "Le mot de passe que tu tapes", cat: 1, expl: "Il circule chiffré avec la clé de session." },
         { txt: "Le texte des pages que tu lis", cat: 1, expl: "Chiffré lui aussi." },
         { txt: "L'heure et la durée de ta connexion", cat: 0, expl: "On ne peut pas cacher qu'un échange a lieu." },
@@ -221,7 +222,7 @@ bb84: {
 <ul><li>si l'on mesure dans <strong>la base utilisée à l'envoi</strong>, on obtient le bon bit, à coup sûr ;</li><li>si l'on mesure dans <strong>l'autre base</strong>, on obtient 0 ou 1 au hasard, une chance sur deux, et le photon ressort polarisé dans la base de la mesure. L'information d'origine est détruite.</li></ul>
 <p>Et l'on ne peut pas tricher en fabriquant d'abord une copie du photon : la physique interdit de copier un état quantique inconnu.</p>` },
     { t: "lecon", titre: "Le protocole",
-      texte: `<ol><li>Alice tire au hasard une suite de bits et, pour chacun, une base. Elle envoie les photons correspondants.</li><li>Bob ne connaît pas les bases d'Alice. Il mesure chaque photon dans une base tirée au hasard.</li><li>Ensuite, à voix haute, sur une ligne que tout le monde peut écouter, ils comparent leurs <strong>bases</strong>, mais pas leurs bits.</li><li>Ils jettent tous les bits où leurs bases diffèrent. Ceux qui restent sont identiques des deux côtés : c'est la clé.</li><li>Pour vérifier, ils sacrifient une partie de la clé en la comparant publiquement. Si tout concorde, personne n'a écouté.</li></ol>
+      texte: `<ol><li>Alice tire au hasard une suite de bits et, pour chacun, une base. Elle envoie les photons correspondants.</li><li>Bob ne connaît pas les bases d'Alice. Il mesure chaque photon dans une base tirée au hasard.</li><li>Ensuite, à voix haute, sur une ligne que tout le monde peut écouter, ils comparent leurs <strong>bases</strong>, mais pas leurs bits.</li><li>Ils jettent tous les bits où leurs bases diffèrent. Ceux qui restent sont identiques des deux côtés : c'est la clé.</li><li>Pour vérifier, ils sacrifient une partie de la clé en la comparant publiquement. Si tout concorde sur un échantillon assez long, il est quasi certain que personne n'a écouté.</li></ol>
 <p>Le protocole s'appelle <strong>BB84</strong>, d'après leurs initiales et l'année.</p>` },
     { t: "quiz", titre: "Sur la ligne", widget: "bb84",
       intro: "Envoie des photons. Les colonnes en couleur sont celles où Alice et Bob ont choisi la même base. Fais d'abord quelques envois sans Ève, puis coche la case.",
@@ -253,10 +254,10 @@ bb84: {
     return cle
 `,
       tests: [{ appels: [["tamiser('1011', '++xx', '+x+x')", "'11'"], ["tamiser('0110', '+x+x', '+x+x')", "'0110'"], ["tamiser('10', '+x', 'x+')", "''"]] }],
-      indices: ["Compare bases_a[i] et bases_b[i].", "Si elles sont égales : cle = cle + bits[i]."] },
+      indices: ["Au rang i, quelles sont les deux bases à comparer ?", "Si elles coïncident, quel caractère s'ajoute à la clé ? Et sinon ?"] },
     { t: "lecon", titre: "Une promesse, et ses limites",
       texte: `<p>BB84 change la nature de la garantie. Diffie et Hellman tiennent tant que personne ne calcule assez vite. BB84 tient tant que la physique quantique est vraie, quelle que soit la puissance de l'adversaire. Et la clé obtenue peut servir de masque jetable.</p>
-<p>La première démonstration, au tournant des années 1990, portait sur une trentaine de centimètres. On sait aujourd'hui transmettre des clés quantiques sur des dizaines de kilomètres de fibre optique, et des réseaux expérimentaux existent.</p>
+<p>La première démonstration, au tournant des années 1990, portait sur une trentaine de centimètres. On sait aujourd'hui transmettre des clés quantiques sur une centaine de kilomètres de fibre optique, bien plus loin en laboratoire, et même par satellite depuis 2017. Des réseaux existent, en Chine et en Europe. En mars 2026, Bennett et Brassard ont reçu le prix Turing, la plus haute distinction en informatique.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> « Inviolable grâce au quantique » : la formule demande trois nuances. La théorie est solide, mais les appareils réels ont des défauts que des chercheurs ont exploités. Il faut une ligne spéciale, fibre ou visée directe, et la portée est limitée. Enfin, BB84 ne dit pas <em>avec qui</em> l'on parle : il faut toujours authentifier l'autre par un moyen classique. La clé quantique ne remplacera pas le cadenas de ton navigateur.</aside>` },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Le principe.</strong> Les bits voyagent sur des photons polarisés. Mesurer dans la mauvaise base donne un résultat au hasard et modifie le photon.</p>
@@ -273,7 +274,7 @@ shor: {
   accroche: "En 1994, un mathématicien montre qu'un ordinateur quantique factoriserait les grands nombres. La machine reste à construire, mais le compte à rebours a commencé.",
   etapes: [
     { t: "lecon", titre: "Un autre genre de machine",
-      texte: `<p>RSA repose sur la factorisation. Diffie et Hellman reposent sur la recherche d'un exposant. Dans les deux cas, un ordinateur ordinaire n'a rien de mieux à faire que des essais, en nombre astronomique.</p>
+      texte: `<p>RSA repose sur la factorisation. Diffie et Hellman reposent sur la recherche d'un exposant. Dans les deux cas, les meilleures méthodes connues demandent à un ordinateur ordinaire un nombre de calculs astronomique.</p>
 <p>Un <strong>ordinateur quantique</strong> ne calcule pas avec des bits, mais avec des <strong>qubits</strong>, qui obéissent aux mêmes lois que les photons du dossier précédent. Il n'est pas « plus rapide » en général. Mais il excelle pour une tâche précise : repérer un <strong>rythme</strong>, une période, dans une suite de nombres.</p>
 <p>En 1994, <strong>Peter Shor</strong>, mathématicien dans les laboratoires de la compagnie AT&amp;T, remarque que cette tâche suffit : factoriser un nombre revient à trouver une période. Il en tire un algorithme. La machine capable de l'exécuter n'existe pas, mais sur le papier, RSA est condamné.</p>` },
     { t: "lecon", titre: "De la période aux facteurs",
@@ -302,7 +303,7 @@ shor: {
 `,
       tests: [{ appels: [["pgcd(3, 15)", "3"], ["pgcd(5, 15)", "5"], ["pgcd(28, 35)", "7"], ["pgcd(12, 20)", "4"]] }],
       interdit: ["gcd"], requis: ["while"],
-      indices: ["La boucle commence par : while b != 0:", "Dans la boucle : reste = a % b, puis a = b, puis b = reste."] },
+      indices: ["Déroule pgcd(28, 35) sur papier : que valent a et b à chaque ligne ? Quand t'arrêtes-tu ?", "Si tu remplaces a trop tôt, que devient le reste que tu voulais calculer ?"] },
     { t: "code", titre: "La période", d: 2,
       caches: ["periode(4, 15)", "periode(2, 21)", "periode(3, 7)"],
       enonce: `<p>Écris la fonction <code>periode(a, n)</code> qui renvoie le plus petit exposant <span class="m">r</span>, à partir de 1, tel que <span class="m">a</span><sup><span class="m">r</span></sup> ait pour reste 1 dans la division par <span class="m">n</span>. C'est le calcul qu'un ordinateur quantique ferait en un éclair.</p>`,
@@ -321,12 +322,12 @@ shor: {
         r = r + 1
     return r
 `,
-      tests: [{ appels: [["periode(2, 15)", "4"], ["periode(7, 15)", "4"], ["periode(2, 35)", "12"], ["periode(8, 21)", "2"]] }],
+      tests: [{ appels: [["periode(2, 15)", "4"], ["periode(7, 15)", "4"], ["periode(2, 33)", "10"], ["periode(8, 21)", "2"]] }],
       requis: ["while"],
-      indices: ["La boucle commence par : while valeur != 1:", "Dans la boucle : valeur = valeur * a % n, puis r = r + 1."] },
+      indices: ["Pour a = 2 et n = 15, écris les valeurs successives. Laquelle te dit de t'arrêter ?", "À chaque tour, deux variables changent : lesquelles, et comment ?"] },
     { t: "lecon", titre: "Où en est la machine ?",
       texte: `<p>En 2001, une équipe d'IBM exécute pour la première fois l'algorithme de Shor. L'ordinateur est une éprouvette : une molécule fabriquée sur mesure, dont sept noyaux atomiques servent de qubits. Le résultat : 15 = 3 × 5. Onze ans plus tard, d'autres chercheurs atteignent 21.</p>
-<p>Et depuis ? Les machines ont beaucoup grandi, mais leurs qubits font trop d'erreurs. En 2026, les démonstrations de l'algorithme ne réussissent encore que sur de très petits nombres, et pas à chaque essai. Une étude de 2021 estimait qu'il faudrait de l'ordre de vingt millions de qubits imparfaits pour factoriser une clé RSA courante en huit heures.</p>
+<p>Et depuis ? Les machines ont beaucoup grandi, mais leurs qubits font trop d'erreurs. En 2026, les démonstrations de l'algorithme ne réussissent encore que sur de très petits nombres, et pas à chaque essai. Mais les besoins estimés fondent. En 2021, une étude demandait vingt millions de qubits imparfaits pour factoriser une clé RSA courante en huit heures. En 2025, une autre descend à moins d'un million, pour moins d'une semaine de calcul ; en 2026, une troisième à moins de cent mille, pour un mois de calcul. Aucune machine n'en est là.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Chaque année ou presque, un titre annonce que « RSA est cassé par le quantique ». À ce jour, aucune clé réellement utilisée ne l'a été. Certaines démonstrations publiées simplifient même le calcul à l'avance, en se servant d'une réponse déjà connue. Personne ne sait dire quand une machine capable de casser RSA existera, ni même si ce sera dans dix ans ou dans trente. C'est justement cette incertitude qui oblige à agir sans attendre : c'est l'objet du dernier dossier.</aside>` },
     { t: "qcm", titre: "Qui est menacé ?",
       q: "Parmi ces systèmes, lequel ne craint pas l'algorithme de Shor ?",
@@ -373,10 +374,11 @@ pqc: {
       ] },
     { t: "lecon", titre: "De nouveaux problèmes difficiles",
       texte: `<p>Ce sont les outils à clé publique qui tombent. Il faut donc en construire de nouveaux, fondés sur des problèmes où chercher une période n'aide pas. La <strong>cryptographie post-quantique</strong> fonctionne sur les ordinateurs ordinaires : elle n'a besoin d'aucun photon.</p>
-<p>La piste principale s'appuie sur les <strong>réseaux</strong>. Imagine un quadrillage régulier de points. Sur une feuille, trouver le point du quadrillage le plus proche d'un endroit donné est facile. Dans un espace à plusieurs centaines de dimensions, avec un quadrillage décrit de façon tordue, plus personne ne sait le faire, pas même avec un ordinateur quantique. Du moins, personne n'a trouvé comment.</p>
-<p>En 2016, l'institut américain des normes lance un concours public. Soixante-neuf propositions arrivent du monde entier, et les chercheurs passent huit ans à tenter de les casser. Plusieurs tombent en route. Le 13 août 2024, trois normes sont publiées : <strong>ML-KEM</strong> pour l'échange de clé et <strong>ML-DSA</strong> pour la signature, fondées sur les réseaux, et <strong>SLH-DSA</strong>, une signature de secours fondée uniquement sur des empreintes. En mars 2025, un quatrième système est retenu en réserve, bâti sur d'autres mathématiques, au cas où les réseaux céderaient un jour. D'où une exigence nouvelle pour les logiciels : pouvoir changer de chiffre rapidement, sans tout reconstruire. On appelle cela la <strong>crypto-agilité</strong>.</p>
+<p>La piste principale s'appuie sur les <strong>réseaux</strong>. Imagine un quadrillage régulier de points. Sur une feuille, trouver le point du quadrillage le plus proche d'un endroit donné est facile. Dans un espace à plusieurs centaines de dimensions, avec un quadrillage décrit de façon tordue, plus personne ne sait le faire, pas même avec un ordinateur quantique. Du moins, personne n'a trouvé comment le faire pour les tailles utilisées.</p>
+<p>En 2016, l'institut américain des normes lance un concours public. Soixante-neuf propositions sont admises, venues du monde entier, et les chercheurs passent des années à tenter de les casser. Plusieurs tombent en route. Le 13 août 2024, trois normes sont publiées : <strong>ML-KEM</strong> pour l'échange de clé et <strong>ML-DSA</strong> pour la signature, fondées sur les réseaux, et <strong>SLH-DSA</strong>, une signature de secours fondée uniquement sur des empreintes. En mars 2025, un autre échange de clé, <strong>HQC</strong>, est retenu en réserve : il est bâti sur d'autres mathématiques, au cas où les réseaux céderaient un jour. D'où une exigence nouvelle pour les logiciels : pouvoir changer de chiffre rapidement, sans tout reconstruire. On appelle cela la <strong>crypto-agilité</strong>.</p>
 <p>En attendant, on ne mise pas tout sur les nouveaux venus. Les grandes messageries et les navigateurs font déjà un échange <strong>hybride</strong> : un échange classique sur une courbe elliptique et un échange post-quantique, en même temps. Pour lire la conversation, il faudrait casser les deux. En France, l'ANSSI, l'agence nationale de cybersécurité, recommande depuis 2022 cette association pendant toute la transition.</p>
-<p>Le calendrier se resserre. Aux États-Unis, les systèmes de l'État doivent cesser d'utiliser RSA et les courbes elliptiques après 2035, et il est déjà déconseillé de s'en servir après 2030 ; fin 2026, l'institut des normes a annoncé qu'il allait encore accélérer. Google a annoncé au même moment que Chrome cesserait, le 15 mars 2027, de faire confiance aux autorités de certification dont la clé repose sur la courbe P-256.</p>
+<p>Le calendrier se resserre. Aux États-Unis, les systèmes de l'État doivent cesser d'utiliser RSA et les courbes elliptiques après 2035, et il est déjà déconseillé de s'en servir après 2030 ; en décembre 2026, le gouvernement américain a demandé d'accélérer encore. Google a annoncé au même moment que Chrome cesserait, le 15 mars 2027, de faire confiance aux autorités de certification dont la clé repose sur la courbe P-256.</p>
+<aside class="legende"><strong>Histoire ou légende ?</strong> « L'IA a cassé Internet. » Fin 2026, la rumeur a fait le tour du monde. Voici ce qui est établi au 23 décembre 2026. Le 30 novembre, l'entreprise Anthropic publie une attaque quantique contre les réseaux, trouvée par une IA : elle est théorique, et impraticable aux tailles de ML-KEM et ML-DSA, qui restent recommandés. Le 5 décembre, OpenAI et Anthropic annoncent que leurs IA ont trouvé des faiblesses dans les mathématiques de certains chiffres utilisés sur Internet, sans dire lesquels et sans danger immédiat, disent-elles. Personne n'a montré de clé RSA courante cassée. L'épisode donne raison à deux idées de ce dossier : garder des systèmes de réserve, et savoir en changer vite. Vérifie où en est l'affaire : elle a pu évoluer depuis.</aside>
 <aside class="contexte"><strong>À toi de vérifier.</strong> Dans Chrome sur ordinateur, ouvre les outils de développement (touche F12), onglet « Sécurité » (Security), sur un grand site. La connexion est souvent décrite avec un nom à rallonge : X25519MLKEM768. X25519, c'est l'échange de Diffie et Hellman sur la courbe Curve25519 ; ML-KEM-768, l'échange post-quantique fondé sur les réseaux. Les deux à la fois : c'est l'échange hybride.</aside>` },
     { t: "qcm", titre: "Pourquoi une réserve ?",
       q: "Pourquoi avoir retenu des systèmes fondés sur des mathématiques différentes, au lieu d'un seul ?",
@@ -461,7 +463,7 @@ DEFIS.etapes.push(
     return resultat
 `,
     tests: [{ appels: [[`dechiffre_vigenere('${vig("PARIS", "ROI")}', 'ROI')`, "'PARIS'"], [`dechiffre_vigenere('${vig("CHIFFREINDECHIFFRABLE", "NUIT")}', 'NUIT')`, "'CHIFFREINDECHIFFRABLE'"]] }],
-    indices: ["Pour déchiffrer, on soustrait le décalage au lieu de l'ajouter.", "En Python, (rang - decalage) % 26 reste positif, même quand la soustraction donne un nombre négatif."] },
+    indices: ["Qu'est-ce qui change par rapport au chiffrement ? Compare avec ton exercice du dossier Vigenère.", "Que vaut -3 % 26 en Python ? Teste-le : faut-il un cas particulier quand la soustraction donne un nombre négatif ?"] },
 );
 
 if (typeof LEXIQUE !== "undefined") LEXIQUE.push(

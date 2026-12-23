@@ -66,7 +66,7 @@ scytale: {
     return resultat
 `,
       tests: [{ appels: [["une_sur('RRMETANSIFDNOEX', 3)", "'RENFO'"], ["une_sur('ABCDEFGH', 4)", "'AE'"], ["une_sur('SPARTE', 1)", "'SPARTE'"]] }],
-      indices: ["range(0, len(bande), k) donne les rangs 0, k, 2k…", "bande[i] est la lettre de rang i."] },
+      indices: ["Quels rangs prend i si k = 3 ? Déroule la boucle à la main sur RRMETA.", "À chaque tour, quelle lettre de la bande faut-il ajouter au résultat ?"] },
     { t: "lecon", titre: "Une arme secrète, vraiment ?",
       texte: `<p>La scytale est souvent présentée comme le plus ancien appareil de chiffrement militaire. La réalité est moins nette.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> La description précise que tu viens de lire vient de Plutarque, qui écrit au I<sup>er</sup> siècle de notre ère, quatre à cinq cents ans après les faits. Les auteurs plus anciens parlent bien de scytales, mais pas toujours pour des messages secrets. Plusieurs historiens pensent que le bâton servait surtout à <em>authentifier</em> un ordre : seul un message écrit sur le bon bâton se remet en place sur celui du général. D'autres défendent l'idée d'un vrai chiffre. On n'a retrouvé aucune scytale.</aside>
@@ -93,14 +93,14 @@ stuart: {
       q: "Dans un nomenclateur, des mots courants comme « le roi » ou « et » sont remplacés par un seul symbole. Qu'est-ce que cela change pour l'analyse des fréquences ?",
       choix: ["Rien : elle marche exactement comme avant.", "Elle est gênée pour ces mots-là, mais les lettres de tous les autres mots gardent leurs fréquences.", "Elle devient impossible."], bon: 1,
       retours: ["Les mots codés échappent au comptage des lettres : il y a bien un changement.", null, "La plus grande partie du texte reste écrite lettre par lettre, avec un seul symbole par lettre."],
-      expl: "Le nomenclateur est une substitution avec un petit carnet de mots en plus. Six cents ans après al-Kindi, il reste vulnérable au comptage." },
+      expl: "Le nomenclateur est une substitution avec un petit carnet de mots en plus. Sept cents ans après al-Kindi, il reste vulnérable au comptage." },
     { t: "manip", titre: "À la place de Phelippes", widget: "symboles",
       intro: `<p>Voici une lettre interceptée, écrite avec des symboles. Phelippes ne partait jamais de rien : grâce aux lettres précédentes, trois symboles te sont déjà donnés. Trouve les autres.</p><p class="muet">Le texte et les symboles sont inventés pour l'exercice, d'après la lettre que Marie Stuart envoya le 17 juillet 1586.</p>`,
       expl: "La lettre approuve le complot. Phelippes, en la recopiant pour Walsingham, dessina une potence sur l'enveloppe." },
     { t: "lecon", titre: "Le post-scriptum",
       texte: `<p>Le 17 juillet 1586, Marie répond à Babington et approuve son plan. Phelippes déchiffre la lettre. Walsingham tient sa preuve, mais il veut davantage : les noms de tous les conjurés.</p>
 <p>Phelippes sait désormais écrire dans le chiffre de Marie aussi bien que son secrétaire. Avant de laisser repartir la lettre, il y ajoute un <strong>post-scriptum de sa main</strong>, dans le même chiffre : la reine y demande à Babington les noms des six gentilshommes chargés de l'attentat.</p>
-<p>Babington n'a aucune raison de douter : le message est écrit dans le chiffre secret, donc il vient de la reine. Les conjurés sont arrêtés et exécutés en septembre. Marie est jugée en octobre ; ses lettres déchiffrées sont la pièce principale du procès. Elle est décapitée en février 1587.</p>
+<p>Babington n'a aucune raison de douter : le message est écrit dans le chiffre secret, donc il vient de la reine. Les conjurés sont arrêtés en août et exécutés en septembre. Marie est jugée en octobre ; ses lettres déchiffrées sont la pièce principale du procès. Elle est décapitée en février 1587.</p>
 <aside class="contexte"><strong>Ce que le chiffre faisait croire.</strong> Sans chiffre, Marie aurait écrit avec prudence. Avec un chiffre qu'elle croyait sûr, elle a tout écrit. Et un chiffre cassé ne laisse pas seulement lire : il permet à l'adversaire d'écrire à votre place.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Marie Stuart est-elle tombée dans un piège ? Le canal des tonneaux a été monté de toutes pièces par Walsingham, et le post-scriptum est un faux. Mais le complot de Babington était réel, et la réponse de Marie aussi. Les historiens discutent encore de la part de provocation dans cette affaire.</aside>` },
     { t: "ordre", titre: "Le fil de l'affaire", texte: true,
@@ -164,7 +164,7 @@ vigenere: {
     return resultat
 `,
       tests: [{ appels: [["vigenere('PARIS', 'ROI')", `'${vig("PARIS", "ROI")}'`], ["vigenere('EEEEEE', 'ROI')", `'${vig("EEEEEE", "ROI")}'`], ["vigenere('ROME', 'D')", "'URPH'"]] }],
-      indices: ["Le rang de texte[i] est ord(texte[i]) - 65.", "Nouveau rang : (rang + decalage) % 26.", "Puis chr(65 + nouveau rang), comme pour César."] },
+      indices: ["Quel est le rang de la lettre texte[i], si A a le rang 0 ? Regarde comment la ligne du décalage est écrite.", "Que devient ce rang une fois décalé ? Que faut-il faire s'il dépasse 25 ?", "Tu as déjà écrit la fin de ce calcul dans le dossier César : qu'est-ce qui change ici ?"] },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Chiffrer.</strong> On écrit un mot-clé sous le message, en le répétant. Chaque lettre est décalée du rang de la lettre de la clé placée dessous.</p>
 <p><strong>Pourquoi cela résiste.</strong> Une même lettre claire est chiffrée de plusieurs façons : les fréquences s'aplanissent.</p>
@@ -182,7 +182,7 @@ kasiski: {
       texte: `<p>Le chiffre de Vigenère efface les fréquences. Mais il a une habitude : sa clé <strong>se répète</strong>, toujours au même rythme.</p>
 <p>Imagine un message où le mot LES revient souvent, chiffré avec une clé de quatre lettres. Chaque LES tombe sous un morceau de la clé. S'il tombe deux fois sous le <em>même</em> morceau, il est chiffré deux fois de la <em>même</em> façon : les trois mêmes lettres réapparaissent dans le message chiffré.</p>
 <p>Or deux occurrences ne tombent sous le même morceau de clé que si la clé a eu le temps de faire un nombre entier de tours entre les deux. L'écart entre les deux répétitions est donc un <strong>multiple de la longueur de la clé</strong>.</p>
-<p>Il suffit alors de chercher les suites de lettres qui se répètent dans le message chiffré, de mesurer les écarts, et de chercher le nombre qui les divise tous.</p>` },
+<p>Il suffit alors de chercher les suites de lettres qui se répètent dans le message chiffré, de mesurer les écarts, et de chercher le nombre qui les divise tous. Attention : dans un vrai message, quelques répétitions sont dues au hasard. On garde alors le nombre qui divise la <em>plupart</em> des écarts.</p>` },
     { t: "qcm", titre: "Trois écarts",
       q: "Dans un message chiffré, tu repères des répétitions séparées par 12, 20 et 32 lettres. Quelle est la longueur de clé la plus probable ?",
       choix: ["3", "4", "5", "12"], bon: 1,
@@ -216,7 +216,7 @@ kasiski: {
     return resultat
 `,
       tests: [{ appels: [["positions('ABCABCAB', 'AB')", "[0, 3, 6]"], ["positions('XYZXYZ', 'YZ')", "[1, 4]"], ["positions('ENIGMA', 'A')", "[5]"]] }],
-      indices: ["Le morceau à comparer est texte[i:i+n].", "resultat.append(i) ajoute le rang à la liste."] },
+      indices: ["Quel morceau du texte commence au rang i et a la même longueur que le motif ?", "Quand ce morceau est égal au motif, que faut-il ajouter à la liste ?"] },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>La faille.</strong> La clé de Vigenère se répète. Un même mot chiffré deux fois sous le même morceau de clé donne les mêmes lettres.</p>
 <p><strong>Casser, étape 1.</strong> Repérer les répétitions, mesurer les écarts : la longueur de la clé les divise tous.</p>
@@ -242,8 +242,8 @@ kerckhoffs: {
 <p>Autrement dit : <strong>toute la sécurité doit reposer sur la clé, et sur elle seule.</strong> La méthode, la machine, le programme peuvent être connus de l'adversaire.</p>
 <p>Trois raisons, toujours valables :</p>
 <ul><li>Une méthode finit toujours par fuir. Elle est connue de trop de gens, pendant trop longtemps.</li><li>Une clé volée se remplace en une minute. Une méthode volée oblige à tout reconstruire.</li><li>Une méthode publique est examinée par tous les spécialistes du monde. Si personne n'y trouve de faille pendant des années, on peut commencer à lui faire confiance. Une méthode secrète n'a été vérifiée que par ses auteurs.</li></ul>
-<p>Si tu as parié sur la serrure au mécanisme secret, tu as fait le choix le plus répandu, et le moins sûr. On appelle cela la <strong>sécurité par l'obscurité</strong>.</p>
-<aside class="contexte"><strong>Soixante ans plus tard.</strong> Le mathématicien américain Claude Shannon a résumé la règle en quatre mots : l'ennemi connaît le système. L'armée allemande l'a appris à ses dépens : les Polonais puis les Britanniques connaissaient Enigma dans ses moindres câbles, et il ne restait à trouver que le réglage du jour.</aside>` },
+<p>Si tu as parié sur la serrure au mécanisme secret, tu as fait un choix fréquent, et le moins sûr. On appelle cela la <strong>sécurité par l'obscurité</strong>.</p>
+<aside class="contexte"><strong>Soixante ans plus tard.</strong> Le mathématicien américain Claude Shannon a résumé la règle en une phrase : l'ennemi connaît le système. L'armée allemande l'a appris à ses dépens : les Polonais puis les Britanniques connaissaient Enigma dans ses moindres câbles, et il ne restait à trouver que le réglage du jour.</aside>` },
     { t: "tri", titre: "Secret ou public ?",
       q: "Dans un système bien conçu, qu'est-ce qui doit rester secret ?",
       categories: ["Doit rester secret", "Peut être connu de tous"],
@@ -258,7 +258,7 @@ kerckhoffs: {
     { t: "quiz", titre: "Le principe à l'épreuve",
       questions: [
         { q: "Une entreprise vend une messagerie « protégée par un algorithme secret que personne ne peut connaître ». Qu'en penserait Kerckhoffs ?", choix: ["C'est rassurant.", "C'est inquiétant : personne d'extérieur n'a pu vérifier l'algorithme, et il finira par être connu.", "Cela n'a aucune importance."], bon: 1, expl: "Un algorithme secret n'a été examiné que par ceux qui le vendent. Le jour où il fuit, toute la sécurité tombe d'un coup." },
-        { q: "En 2016, les États-Unis ont lancé un concours public pour choisir les chiffres de demain : 69 propositions, examinées pendant huit ans par des chercheurs du monde entier. Pourquoi procéder ainsi ?", choix: ["Pour faire de la publicité.", "Parce qu'un chiffre qui a résisté aux attaques de tous les spécialistes mérite davantage la confiance.", "Pour que les ennemis puissent le copier."], bon: 1, expl: "C'est le principe de Kerckhoffs appliqué à grande échelle. Tu retrouveras ce concours dans le dernier dossier." },
+        { q: "En 2016, les États-Unis ont lancé un concours public pour choisir les chiffres de demain : 69 propositions admises, examinées pendant des années par des chercheurs du monde entier. Pourquoi procéder ainsi ?", choix: ["Pour faire de la publicité.", "Parce qu'un chiffre qui a résisté aux attaques de tous les spécialistes mérite davantage la confiance.", "Pour que les ennemis puissent le copier."], bon: 1, expl: "C'est le principe de Kerckhoffs appliqué à grande échelle. Tu retrouveras ce concours dans le dernier dossier." },
         { q: "Le principe de Kerckhoffs oblige-t-il à publier sa méthode ?", choix: ["Oui, toujours.", "Non : il demande seulement que la sécurité ne s'effondre pas si la méthode est découverte."], bon: 1, expl: "Kerckhoffs ne dit pas « publiez tout ». Il dit : concevez votre système comme si l'adversaire en avait déjà un exemplaire." },
       ] },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
@@ -300,7 +300,7 @@ zimmermann: {
       choix: ["Ils n'étaient pas sûrs de la traduction.", "Ils voulaient cacher qu'ils lisaient le code allemand, et qu'ils écoutaient les câbles américains.", "Ils espéraient que la guerre finirait avant."], bon: 1,
       expl: "Un décryptage n'a de valeur que tant que l'adversaire l'ignore. Ce problème reviendra avec Enigma : comment utiliser ce que l'on sait sans révéler qu'on le sait ?" },
     { t: "lecon", titre: "Un télégramme a-t-il changé la guerre ?",
-      texte: `<aside class="legende"><strong>Histoire ou légende ?</strong> On lit souvent que le télégramme Zimmermann a fait entrer les États-Unis dans la guerre. Il a compté, et l'historien David Kahn y a vu le plus grand coup de l'histoire du renseignement. Mais il n'était pas seul : le 31 janvier 1917, l'Allemagne avait annoncé qu'elle torpillerait désormais sans avertissement tous les navires, y compris américains. Le télégramme a surtout fait basculer une opinion publique qui hésitait encore.</aside>
+      texte: `<aside class="legende"><strong>Histoire ou légende ?</strong> On lit souvent que le télégramme Zimmermann a fait entrer les États-Unis dans la guerre. Il a compté : pour l'historien David Kahn, aucun autre décryptage n'a eu de conséquences aussi lourdes. Mais il n'était pas seul : le 31 janvier 1917, l'Allemagne avait annoncé qu'elle torpillerait désormais sans avertissement tous les navires, y compris américains. Le télégramme a surtout fait basculer une opinion publique qui hésitait encore.</aside>
 <p>L'épisode montre la fragilité des codes. Leur sécurité repose sur le secret d'un objet, le carnet, exactement ce que Kerckhoffs déconseillait trente-quatre ans plus tôt. Après la guerre, les grandes puissances se tournent vers les machines.</p>` },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Code et chiffre.</strong> Un code remplace des mots par des groupes, à l'aide d'un dictionnaire secret. Un chiffre transforme les lettres selon une règle et une clé.</p>
@@ -364,7 +364,7 @@ masque: {
     return resultat
 `,
       tests: [{ appels: [["xor_bits('1100', '1010')", "'0110'"], ["xor_bits('0110', '1010')", "'1100'"], ["xor_bits('10110', '01110')", "'11000'"]] }],
-      indices: ["Compare message[i] et cle[i].", "Regarde les deux premiers tests : appliquer deux fois la même clé redonne le message de départ."] },
+      indices: ["Quels sont les deux bits à comparer au tour i ?", "Que faut-il ajouter au résultat s'ils sont égaux ? Et sinon ?"] },
     { t: "lecon", synthese: true, titre: "Fiche du dossier",
       texte: `<p><strong>Chiffrer.</strong> Une clé aléatoire, aussi longue que le message, utilisée une seule fois.</p>
 <p><strong>Casser.</strong> Impossible : toutes les clés sont possibles, donc tous les messages aussi. Shannon l'a démontré.</p>
@@ -380,7 +380,7 @@ navajo: {
   etapes: [
     { t: "lecon", titre: "Trop lent pour la bataille",
       texte: `<p>1942. Dans les îles du Pacifique, les Marines américains affrontent l'armée japonaise. Sur le terrain, un ordre doit partir tout de suite : demander un tir d'artillerie, signaler un mouvement. Chiffrer avec une machine, transmettre, déchiffrer prend de longues minutes. Parler en clair à la radio, c'est renseigner l'ennemi, dont beaucoup d'officiers comprennent l'anglais.</p>
-<p>L'armée se tourne vers le <strong>navajo</strong>, la langue d'une nation amérindienne du sud-ouest des États-Unis. Elle ne s'écrit presque pas, sa grammaire et ses sons déroutent, et presque personne ne la parle en dehors des Navajos.</p>
+<p>Philip Johnston, un ingénieur élevé chez les Navajos par des parents missionnaires, propose une idée aux Marines : se servir du <strong>navajo</strong>, la langue d'une nation amérindienne du sud-ouest des États-Unis. Elle ne s'écrit presque pas, sa grammaire et ses sons déroutent, et presque personne ne la parle en dehors des Navajos.</p>
 <p>En mai 1942, vingt-neuf recrues navajos arrivent dans un camp de Californie. On leur demande d'inventer eux-mêmes un code. Ils font deux choses :</p>
 <ul><li>pour les termes militaires qui n'existent pas dans leur langue, ils choisissent des images : un sous-marin devient un « poisson de fer » ;</li><li>pour épeler les noms propres, ils associent à chaque lettre un mot anglais qui commence par elle, traduit en navajo.</li></ul>
 <p>Tout est appris par cœur. Il n'existe aucun carnet à capturer.</p>` },

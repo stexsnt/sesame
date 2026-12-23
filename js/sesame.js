@@ -187,7 +187,7 @@ function manipFrequences(z, ok, cfg = { message: MESSAGE_FREQ, glyphes: ALPHA_ME
 /* ============================================================
    Dossier 2 — Enigma I : rotors I, II, III (de gauche à droite), réflecteur B, sans tableau de connexions
    ============================================================ */
-const ENIGMA = { rotors: ["EKMFLGDQVZNTOWYHXUSPAIBRCJ", "AJDKSIRUXBLHWTMCQGZNPYFVOE", "BDFHJLCPRTXVZNYEIMGAKUSQOW"], encoches: [16, 4, 21], reflecteur: "YRUHQSLDPXNGOKMIEBFZCWVJAT" };
+const ENIGMA = { rotors: ["EKMFLGDQVZNTOWYHXUSPAIBRCJ", "AJDKSIRUXBLHWTMCQGZNPYFVOE", "BDFHJLCPRTXVZNYEIWGAKMUSQO"], encoches: [16, 4, 21], reflecteur: "YRUHQSLDPXNGOKMIEBFZCWVJAT" };
 /* Fait avancer les rotors (pos est modifié), puis renvoie la lettre chiffrée. */
 function enigmaFrappe(pos, lettre) {
   const { rotors, encoches, reflecteur } = ENIGMA;

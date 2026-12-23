@@ -26,7 +26,7 @@ S'y ajoutent onze messages interceptés (page « Interceptions »), un atelier p
 - `js/app.js`, `js/moteur.js`, `js/bilan.js`, `js/prof.js` : le moteur, commun à Mue, Synapse et Périple.
 - Les signes du dossier Marie Stuart, les numéros du télégramme Zimmermann (sauf 97556) et les messages à décrypter sont inventés pour l'exercice ; c'est signalé dans les énoncés.
 - `css/style.css` : la feuille de style ; l'identité de Sésame est dans le dernier bloc.
-- `tests/verifier.js` : vérifie que chaque solution passe ses tests (`npm install pyodide`, puis `node tests/verifier.js`).
+- `tests/verifier.js` : vérifie le câblage historique d'Enigma et son message, puis que chaque solution passe ses tests (`npm install pyodide`, puis `node tests/verifier.js`).
 
 ## Publication
 

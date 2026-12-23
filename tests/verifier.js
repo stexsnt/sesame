@@ -14,6 +14,15 @@ for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
   });
 }
 
+// Enigma : câblage historique des rotors I, II, III et du réflecteur B, et message du mot probable (positions D O S).
+{
+  const { ENIGMA, enigmaFrappe, M } = new Function("ALPHABET", src("contenu.js") + src("sesame.js").match(/const ENIGMA = [\s\S]*?\nfunction enigmaFrappe[\s\S]*?\n}\n/)[0] + "; return { ENIGMA, enigmaFrappe, M: MESSAGE_ENIGMA };")("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+  const rouages = "EKMFLGDQVZNTOWYHXUSPAIBRCJ AJDKSIRUXBLHWTMCQGZNPYFVOE BDFHJLCPRTXVZNYEIWGAKMUSQO", pos = [3, 14, 18];
+  const clair = [...M.chiffre].map(l => enigmaFrappe(pos, l)).join(""), libres = [];
+  for (let k = 0; k + M.mot.length <= M.chiffre.length; k++) if ([...M.mot].every((l, j) => M.chiffre[k + j] !== l)) libres.push(k + 1);
+  if (ENIGMA.rotors.join(" ") !== rouages || clair.indexOf(M.mot) !== 3 || libres.length !== 5 || libres.includes(1)) { console.log("ECHEC Enigma", clair, libres.join()); process.exitCode = 1; }
+}
+
 (async () => {
   const { loadPyodide } = require("pyodide");
   const py = await loadPyodide();
