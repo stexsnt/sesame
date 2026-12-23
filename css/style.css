@@ -1147,7 +1147,7 @@ nav.principal a { white-space: nowrap; }
 .bb-table td { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; text-align: center; font: 700 .95rem var(--mono); background: var(--fond); border-radius: 4px; color: var(--encre2); }
 .bb-table td.garde { background: color-mix(in srgb, var(--e, var(--soleil)) 26%, var(--fond)); color: var(--encre); }
 .bb-table td.erreur { background: var(--corail); color: var(--nuit); }
-.bb-table .bb-eve td { color: var(--corail); } .bb-table .bb-garde td { background: none; color: var(--ecaille); } .bb-table .bb-garde td.erreur { color: var(--corail); }
+.bb-table .bb-eve td { color: var(--corail); } .bb-table .bb-eve td.erreur { color: var(--nuit); } .bb-table .bb-garde td { background: none; color: var(--ecaille); } .bb-table .bb-garde td.erreur { color: var(--corail); }
 .bb-bilan { font-family: var(--ui); margin: .4rem 0 0; }
 .machine label.en-ligne { display: inline-flex; align-items: center; gap: .45rem; margin: 0; color: var(--encre); font-weight: 700; }
 .shor-a { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; } .shor-a .btn { min-width: 2.9rem; padding-inline: .5rem; }
@@ -1216,6 +1216,10 @@ dialog.projection form { margin-top: 1.2rem; }
 .nombre input { width: 7rem; font: 700 1.1rem var(--mono); padding: .55rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); text-align: center; }
 .nombre input.juste { border-color: var(--ecaille); opacity: 1; }
 .nombre input.mot { width: 14rem; max-width: 100%; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Tablettes et très petits téléphones : l'en-tête tient dans l'écran. */
+@media (min-width: 761px) and (max-width: 900px) { .entete { gap: .5rem; padding-inline: 1rem; } nav.principal { gap: 0; } nav.principal a { padding: .45rem .5rem; font-size: .92rem; } .stats { gap: .5rem; } }
+@media (max-width: 350px) { .entete { gap: .4rem; padding-inline: .7rem; } .stats { gap: .4rem; } nav.principal a { padding: .5rem .2rem; font-size: .76rem; } }
 
 /* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
 code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }

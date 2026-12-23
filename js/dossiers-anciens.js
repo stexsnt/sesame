@@ -119,7 +119,7 @@ stuart: {
       choix: ["Parce qu'il coûte cher.", "Parce qu'il donne une fausse confiance : on écrit ce qu'on n'aurait jamais écrit en clair.", "Parce qu'il ralentit les messagers."], bon: 1, retours: ["Le prix n'est pas en cause. Qu'est-ce que Marie a osé écrire parce qu'elle se croyait protégée ?",null,"Les messagers n'y perdent rien. Pense à ce que l'on ose écrire quand on se croit protégé."],
       expl: "Marie et Babington ont tout confié à leur chiffre, et ils ont cru sans vérifier tout ce qui arrivait écrit dans ce chiffre." },
     { t: "quiz", numero: 7, titre: "À toi : dans le bureau de Phelippes",
-      intro: "Phelippes reçoit une nouvelle lettre, chiffrée avec d'autres signes. En français, la lettre E occupe environ 15 à 17 % d'un texte.",
+      intro: "Phelippes reçoit une nouvelle lettre, chiffrée avec d'autres signes. En français, la lettre E occupe environ 15 % d'un texte.",
       questions: [
         { q: "La lettre compte 400 signes. Le signe Ψ y apparaît 64 fois. Quel pourcentage du texte cela fait-il ?", nombre: 16, unite: "%", retours: { "64": "C'est le nombre d'apparitions, sur 400 signes. Et sur 100 ?", "6.25": "Tu as divisé 400 par 64. C'est l'inverse qu'il faut.", "0.16": "C'est la fréquence. Écris-la en pourcentage.", "25.6": "Multiplie 64 par 100, puis divise par 400." }, sinon: "Divise 64 par 400, puis multiplie par 100.", expl: "64 ÷ 400 = 0,16, soit 16 %." },
         { q: "Quelle lettre se cache sans doute derrière Ψ ?", mot: "E", retours: { "A": "Le A n'occupe qu'environ 8 % d'un texte français.", "S": "Le S n'occupe qu'environ 8 % d'un texte français." }, sinon: "Compare 16 % avec la fréquence donnée dans l'énoncé.", expl: "Seul le E est aussi fréquent en français." },
