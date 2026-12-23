@@ -23,6 +23,22 @@ for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
   if (ENIGMA.rotors.join(" ") !== rouages || clair.indexOf(M.mot) !== 3 || libres.length !== 5 || libres.includes(1)) { console.log("ECHEC Enigma", clair, libres.join()); process.exitCode = 1; }
 }
 
+// Séries de questions : chaque mauvaise réponse prévue a son message, et aucun message ne vise la bonne réponse.
+for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) c.etapes.forEach((e, i) => (e.questions || (e.t === "qcm" ? [e] : [])).forEach((q, k) => {
+  const ko = m => { console.log(`ECHEC question ${c.id}.${i}.${k} : ${m}`); process.exitCode = 1; };
+  if (!q.expl) ko("pas d'explication");
+  if (q.nombre !== undefined) {
+    if (typeof q.nombre !== "number" || q.choix) ko("réponse à écrire mal décrite");
+    if (!q.sinon) ko("pas de message général");
+    if (Object.keys(q.retours || {}).some(x => Number.isNaN(+x) || Math.abs(+x - q.nombre) <= (q.tol || 1e-9))) ko("un message vise la bonne réponse");
+  } else if (q.mot !== undefined) {
+    const m = [].concat(q.mot); if (q.choix || m.some(x => !/^[A-Z0-9]+$/.test(x))) ko("mot à écrire mal décrit");
+    if (!q.sinon) ko("pas de message général");
+    if (Object.keys(q.retours || {}).some(x => m.includes(x) || !/^[A-Z0-9]+$/.test(x))) ko("message mal placé");
+  } else if (!(q.bon >= 0 && q.bon < q.choix.length)) ko("bonne réponse absente");
+  else if (!q.retours || q.retours.length !== q.choix.length || q.retours.some((r, j) => j === q.bon ? r !== null : !r)) ko("message manquant");
+}));
+
 (async () => {
   const { loadPyodide } = require("pyodide");
   const py = await loadPyodide();
@@ -68,7 +84,7 @@ for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
       } else if (e.t === "tri") {
         if (e.items.some(x => !(x.cat >= 0 && x.cat < e.categories.length))) { ko++; console.log("ECHEC tri :", nom); }
       } else if (e.t === "quiz") {
-        if (e.questions.some(q => !(q.bon >= 0 && q.bon < q.choix.length))) { ko++; console.log("ECHEC quiz :", nom); }
+        if (e.questions.filter(q => q.choix).some(q => !(q.bon >= 0 && q.bon < q.choix.length))) { ko++; console.log("ECHEC quiz :", nom); }
       } else if (e.t === "predire" || e.t === "ordre") {
         const r = lancer({ code: e.t === "ordre" ? e.lignes.join("\n") : e.code, entrees: [], test: true });
         if (r.erreur || !memesSorties(r.sortie, e.attendu)) { ko++; console.log("ECHEC attendu :", nom, JSON.stringify(r)); }

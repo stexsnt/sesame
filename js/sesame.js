@@ -117,9 +117,9 @@ const bandeAlphabets = cle => `<div class="alphas" aria-hidden="true">${[...ALPH
 
 function widgetRoue(z) {
   z.innerHTML = `<div class="machine roue">
-    <div class="reglage"><label for="roue-cle">Clé</label><input id="roue-cle" type="range" min="0" max="25" value="3"><output class="cle-val" for="roue-cle">3</output></div>
+    <div class="reglage"><label for="roue-cle">Clé</label><input id="roue-cle" type="range" min="0" max="25" value="1"><output class="cle-val" for="roue-cle">3</output></div>
     <div class="roue-bande"></div>
-    <label for="roue-msg">Message à chiffrer</label><input id="roue-msg" class="saisie" type="text" maxlength="40" value="ROME" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <label for="roue-msg">Message à chiffrer</label><input id="roue-msg" class="saisie" type="text" maxlength="40" value="SALVE" autocomplete="off" spellcheck="false" autocapitalize="characters">
     <p class="sortie-label">Message chiffré</p><p class="chiffre sortie" aria-live="polite"></p></div>`;
   const maj = () => {
     const cle = +$("#roue-cle", z).value;

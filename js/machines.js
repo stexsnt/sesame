@@ -16,7 +16,7 @@ const grilleScytale = (bande, k) => {
 };
 function widgetScytale(z) {
   z.innerHTML = `<div class="machine scy">
-    <label for="scy-msg">Message à écrire sur le bâton</label><input id="scy-msg" class="saisie" type="text" maxlength="36" value="RENFORTS DEMAIN" autocomplete="off" spellcheck="false">
+    <label for="scy-msg">Message à écrire sur le bâton</label><input id="scy-msg" class="saisie" type="text" maxlength="36" value="AUCUNE NOUVELLE" autocomplete="off" spellcheck="false">
     <div class="reglage"><label for="scy-k">Lettres par tour de bâton</label><input id="scy-k" type="range" min="2" max="6" value="3"><output class="cle-val">3</output></div>
     <p class="sortie-label">Le message écrit sur le bâton, une ligne par face</p><div class="scy-vue"></div>
     <p class="sortie-label">La bande une fois déroulée</p><p class="chiffre sortie" aria-live="polite"></p></div>`;
@@ -172,7 +172,7 @@ function widgetRsa(z) {
   z.innerHTML = `<div class="machine echange">
     <p class="ech-public">Clé publique de Bob, affichée à la vue de tous : <span class="m">n</span> = <b>${N}</b> et <span class="m">e</span> = <b>${E}</b></p>
     <div class="ech-cols">
-      <div class="ech-col"><h3>Alice chiffre</h3><div class="reglage"><label for="rsa-m">Son message <span class="m">m</span></label><input id="rsa-m" type="range" min="2" max="31" value="5"><output class="cle-val" id="rsa-vm"></output></div>
+      <div class="ech-col"><h3>Alice chiffre</h3><div class="reglage"><label for="rsa-m">Son message <span class="m">m</span></label><input id="rsa-m" type="range" min="2" max="31" value="9"><output class="cle-val" id="rsa-vm"></output></div>
         <p>Elle envoie <span class="calc" id="rsa-c"></span></p></div>
       <div class="ech-col"><h3>Bob déchiffre</h3><p>Sa clé privée, connue de lui seul : <span class="m">d</span> = <b>${D}</b></p><p>Il calcule <span class="calc" id="rsa-r"></span></p></div>
     </div><p class="ech-eve" aria-live="polite"></p></div>`;
@@ -212,7 +212,7 @@ async function sha256(texte) {
 const afficherSha = async (texte, cible) => { const s = await sha256(texte); cible.textContent = s ? s.replace(/(.{16})/g, "$1 ").trim() : "SHA-256 n'est pas disponible dans ce navigateur."; };
 function widgetEmpreinte(z) {
   z.innerHTML = `<div class="machine emp">
-    <label for="emp-msg">Message</label><input id="emp-msg" class="saisie libre" type="text" maxlength="60" value="BAC" autocomplete="off" spellcheck="false">
+    <label for="emp-msg">Message</label><input id="emp-msg" class="saisie libre" type="text" maxlength="60" value="SESAME" autocomplete="off" spellcheck="false">
     <p class="sortie-label">Empreinte naïve : somme des rangs des lettres, dont on garde les deux derniers chiffres</p><p class="chiffre sortie emp-naive" aria-live="polite"></p>
     <p class="sortie-label">Empreinte SHA-256, celle qu'utilisent les navigateurs</p><p class="emp-sha" aria-live="polite"></p></div>`;
   const maj = () => { const t = $("#emp-msg", z).value; $(".emp-naive", z).textContent = empreinteNaive(t); afficherSha(t, $(".emp-sha", z)); };

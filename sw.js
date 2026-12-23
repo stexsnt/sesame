@@ -5,7 +5,7 @@
      et cache en secours quand il n'y a pas de connexion.
    À l'installation, seuls les fichiers absents du cache sont téléchargés.
    Si Pyodide est mis à jour, changer CACHE_PY ci-dessous, dans les quatre sites. */
-const CACHE = "sesame-v6", CACHE_PY = "pyodide-314";
+const CACHE = "sesame-v7", CACHE_PY = "pyodide-314";
 const BASE = ["./", "index.html", "prof.html", "css/style.css", "js/contenu.js", "js/dossiers-anciens.js", "js/dossiers-modernes.js", "js/machines.js", "js/lexique.js", "js/moteur.js", "js/bilan.js", "js/app.js", "js/sesame.js", "js/prof.js", "js/confort.js", "js/prof-plus.js", "js/qrcode.min.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png",
   "polices/zilla-slab-latin-500-normal.woff2", "polices/zilla-slab-latin-700-normal.woff2", "polices/ibm-plex-sans-latin-400-normal.woff2", "polices/ibm-plex-sans-latin-400-italic.woff2", "polices/ibm-plex-sans-latin-700-normal.woff2", "polices/ibm-plex-mono-latin-400-normal.woff2", "polices/ibm-plex-mono-latin-700-normal.woff2"];
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map(f => "/pyodide/" + f);

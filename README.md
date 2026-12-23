@@ -16,6 +16,8 @@ Dix-sept dossiers en cinq parties :
 | La révolution des clés publiques | Diffie et Hellman · RSA · Empreintes et signatures · Le cadenas du navigateur |
 | Demain, le quantique | La clé quantique (BB84) · L'algorithme de Shor · Après le quantique |
 
+Chaque dossier se termine, avant la fiche, par une série « À toi » dont les réponses (nombres, mots, bits) se calculent et s'écrivent. Chaque erreur prévue reçoit son propre message.
+
 S'y ajoutent onze messages interceptés (page « Interceptions »), un atelier pour chiffrer entre camarades et fabriquer une clé à deux, un lexique avec fiches de révision et un espace professeur (`prof.html`).
 
 ## Organisation

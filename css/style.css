@@ -1211,5 +1211,11 @@ dialog.projection form { margin-top: 1.2rem; }
 :root:not([data-theme="clair"]) .ep-pub, :root:not([data-theme="clair"]) body[data-epoque="pub"] { --e: #8AD0C8; }
 :root:not([data-theme="clair"]) .ep-dem, :root:not([data-theme="clair"]) body[data-epoque="dem"] { --e: #C2BCF4; }
 
+/* Réponses à écrire dans les séries de questions. */
+.nombre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .6rem 0; }
+.nombre input { width: 7rem; font: 700 1.1rem var(--mono); padding: .55rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); text-align: center; }
+.nombre input.juste { border-color: var(--ecaille); opacity: 1; }
+.nombre input.mot { width: 14rem; max-width: 100%; letter-spacing: .08em; text-transform: uppercase; }
+
 /* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
 code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
