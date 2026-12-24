@@ -350,11 +350,12 @@ const VIGNETTES = {
 function frise() {
   const partie = c => PARCOURS.find(p => p.chapitres.includes(c)).id;
   const pts = [...ESCALES().map(c => ({ an: c.an, date: c.date, nom: c.court || c.titre, c })), ...A_VENIR].sort((a, b) => a.an - b.an);
-  const PAS = 68, X0 = 56, W = X0 * 2 + PAS * (pts.length - 1), Y = 96;
-  return `<div class="chrono-defile" tabindex="0" role="group" aria-label="Frise chronologique des dix-sept dossiers, de Sparte au quantique"><svg class="chrono" viewBox="0 0 ${W} 192" style="min-width:${W}px">
-    <path d="M${X0 - 34} ${Y}H${W - X0 + 34}" class="axe"/><path d="M${W - X0 + 34} ${Y}l-9-5v10z" class="pointe"/>
+  // Deux rangées : une seule ligne obligerait à faire défiler, ou serait illisible.
+  const PAS = 84, X0 = 60, PAR = Math.ceil(pts.length / 2), W = X0 * 2 + PAS * (PAR - 1), Y0 = 96, H1 = 178;
+  return `<div class="chrono-defile" tabindex="0" role="group" aria-label="Frise chronologique des dix-neuf dossiers, de Sparte au quantique"><svg class="chrono" viewBox="0 0 ${W} ${192 + H1}" style="min-width:${W}px">
+    ${[Y0, Y0 + H1].map(Y => `<path d="M${X0 - 34} ${Y}H${W - X0 + 34}" class="axe"/><path d="M${W - X0 + 34} ${Y}l-9-5v10z" class="pointe"/>`).join("")}
     ${pts.map((p, k) => {
-      const x = X0 + k * PAS, haut = k % 2 === 0, mots = p.nom.split(" "), lignes = [""], an = Math.floor(p.an);
+      const Y = Y0 + (k < PAR ? 0 : H1), x = X0 + (k % PAR) * PAS, haut = (k % PAR) % 2 === 0, mots = p.nom.split(" "), lignes = [""], an = Math.floor(p.an);
       mots.forEach(m => { if ((lignes[lignes.length - 1] + " " + m).trim().length > 14) lignes.push(m); else lignes[lignes.length - 1] = (lignes[lignes.length - 1] + " " + m).trim(); });
       const y0 = haut ? Y - 34 - (lignes.length - 1) * 13 : Y + 44;
       const corps = `<path d="M${x} ${Y}V${haut ? Y - 22 : Y + 22}" class="tige"/><circle cx="${x}" cy="${Y}" r="${p.c ? 8 : 5}" class="pt ${p.c ? `ep-${partie(p.c)} ${avancement(p.c).fini ? "fait" : "ouvert"}` : "avenir"}"/>
@@ -366,14 +367,30 @@ function frise() {
 }
 
 const RUBAN = cz("BRAVO TU AS TROUVE LA CLE DU RUBAN ELLE VAUT TROIS COMME CELLE DE CESAR", 3);
+/* Le dossier où l'élève s'est arrêté : celui de sa dernière étape réussie ou, s'il est fini, le prochain qui ne l'est pas. */
+function dossierEnCours() {
+  const liste = PARCOURS.flatMap(p => p.chapitres); let der = -1, jour = "";
+  // Dans S.faits, les étapes d'un même jour restent dans l'ordre où elles ont été réussies.
+  Object.keys(S.faits).forEach(k => { const i = liste.findIndex(c => c.id === k.split(".")[0]), j = S.faits[k].j || ""; if (i >= 0 && j >= jour) { der = i; jour = j; } });
+  if (der < 0) return prochainChapitre();
+  for (let k = 0; k < liste.length; k++) { const c = liste[(der + k) % liste.length]; if (dispo(c) && !avancement(c).fini) return c; }
+  return null;
+}
+
+const bilanPartie = p => { const n = p.chapitres.length, f = p.chapitres.filter(c => avancement(c).fini).length; return f === n ? `${n} dossiers, tous terminés` : f ? `${f} dossier${f > 1 ? "s" : ""} sur ${n} terminé${f > 1 ? "s" : ""}` : `${n} dossiers`; };
+
+/* Parties repliables : une seule est ouverte à l'arrivée. Ce que l'élève ouvre ou ferme lui-même est gardé jusqu'au rechargement de la page. */
+const PARTIES_CHOIX = {};
+const partieOuverte = (p, suite) => p.id in PARTIES_CHOIX ? PARTIES_CHOIX[p.id] : suite ? p.chapitres.includes(suite) : p === PARCOURS[0];
+
 function vueAccueil() {
-  const suite = prochainChapitre(), commence = Object.keys(S.faits).length > 0, nb = ESCALES().length;
+  const suite = dossierEnCours(), commence = Object.keys(S.faits).length > 0, nb = ESCALES().length;
   const lien = suite ? `#/c/${suite.id}/${premierAFaire(suite)}` : "#/profil";
   app().innerHTML = `
   <section class="hero">
     <div class="hero-texte">
       <h1>Chiffre un message. Puis casse-le.</h1>
-      <p>Dix-sept dossiers, de la lanière de Sparte à l'ordinateur quantique. Dans chacun, tu chiffres avec la technique de l'époque, puis tu la casses comme elle a été cassée.</p>
+      <p>Dix-neuf dossiers, de la lanière de Sparte à l'ordinateur quantique. Dans chacun, tu chiffres avec la technique de l'époque, puis tu la casses comme elle a été cassée.</p>
       <div class="hero-actions">
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre : ${h(suite.titre)}` : "Ouvrir le premier dossier"}</a><a class="btn gros secondaire" href="#/problemes">Décrypter un message</a><a class="btn gros secondaire" href="#/atelier">Aller à l'atelier</a></div>
     </div>
@@ -393,7 +410,8 @@ function vueAccueil() {
   </section>
   <section aria-labelledby="t-escales">
     <h2 id="t-escales" class="sr">Les dossiers</h2>
-    ${PARCOURS.filter(ep => ep.chapitres.length).map(ep => `<h3 class="ep-titre ep-${ep.id}"><span>${h(ep.titre)}</span> ${h(ep.sous)}</h3>
+    ${PARCOURS.filter(ep => ep.chapitres.length).map(ep => `<details class="ep-bloc ep-${ep.id}" data-ep="${ep.id}"${partieOuverte(ep, suite) ? " open" : ""}><summary><h3 class="ep-titre"><span>${h(ep.titre)}</span> ${h(ep.sous)}</h3>
+      <span class="ep-bilan">${bilanPartie(ep)}</span><span class="ep-noms">${ep.chapitres.map(c => h(c.court || c.titre)).join(", ")}</span></summary>
     <ol class="escales">${ep.chapitres.map(c => {
       const a = avancement(c), s = etoilesChap(c);
       return `<li class="ep-${ep.id} ${a.fini ? "fait" : ""}"><a href="#/c/${c.id}/${premierAFaire(c)}">
@@ -401,8 +419,9 @@ function vueAccueil() {
         <span class="quoi"><strong>${h(c.titre)}</strong><span class="accroche">${h(c.accroche)}</span>
           <span class="etat">${a.f > 0 ? `${a.f} étape${a.f > 1 ? "s" : ""} sur ${a.n} ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}<span class="niveau">${h(c.niveau)}</span></span></span>
         <span class="vignette">${VIGNETTES[c.id] || ""}</span></a></li>`;
-    }).join("")}</ol>`).join("")}
+    }).join("")}</ol></details>`).join("")}
   </section>`;
+  $$(".ep-bloc summary").forEach(s => { s.onclick = () => { const d = s.parentElement; PARTIES_CHOIX[d.dataset.ep] = !d.open; }; });
   const maj = () => { const cle = +$("#h-cle").value; $(".hero .cle-val").textContent = cle; $(".hero .sortie").textContent = cz(nettoyer($("#h-msg").value), cle) || " "; };
   $("#h-cle").oninput = maj; $("#h-msg").oninput = maj; maj();
 }

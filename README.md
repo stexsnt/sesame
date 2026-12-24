@@ -6,14 +6,14 @@ Site statique : aucun serveur, aucun compte, aucune donnée transmise. La progre
 
 ## Contenu
 
-Dix-sept dossiers en cinq parties :
+Dix-neuf dossiers en cinq parties :
 
 | Partie | Dossiers |
 |---|---|
 | Les premiers secrets | La scytale de Sparte · César et al-Kindi · Marie Stuart |
 | Le chiffre indéchiffrable | Vigenère · Babbage et Kasiski · Kerckhoffs |
 | Machines et guerres | Le télégramme Zimmermann · Le masque jetable · Enigma · Le code navajo |
-| La révolution des clés publiques | Diffie et Hellman · RSA · Empreintes et signatures · Le cadenas du navigateur |
+| La révolution des clés publiques | Diffie et Hellman · RSA · Empreintes et signatures · Le cadenas du navigateur · Les messageries chiffrées · L'hameçonnage |
 | Demain, le quantique | La clé quantique (BB84) · L'algorithme de Shor · Après le quantique |
 
 Chaque dossier se termine, avant la fiche, par une série « À toi » dont les réponses (nombres, mots, bits) se calculent et s'écrivent. Chaque erreur prévue reçoit son propre message.
@@ -22,9 +22,9 @@ S'y ajoutent onze messages interceptés (page « Interceptions »), un atelier p
 
 ## Organisation
 
-- `js/contenu.js`, `js/dossiers-anciens.js`, `js/dossiers-modernes.js` : les dossiers et les messages interceptés. Le format est décrit en tête de `contenu.js` ; l'ordre des parties est fixé à la fin de `dossiers-modernes.js`.
+- `js/contenu.js`, `js/dossiers-anciens.js`, `js/dossiers-quotidien.js`, `js/dossiers-modernes.js` : les dossiers et les messages interceptés. Le format est décrit en tête de `contenu.js` ; l'ordre des parties est fixé à la fin de `dossiers-modernes.js`.
 - `js/lexique.js` : le lexique.
-- `js/sesame.js`, `js/machines.js` : l'accueil, les manipulations et l'atelier.
+- `js/sesame.js`, `js/machines.js`, `js/machines-quotidien.js` : l'accueil, les manipulations et l'atelier.
 - `js/app.js`, `js/moteur.js`, `js/bilan.js`, `js/prof.js` : le moteur, commun à Mue, Synapse et Périple.
 - Les signes du dossier Marie Stuart, les numéros du télégramme Zimmermann (sauf 97556) et les messages à décrypter sont inventés pour l'exercice ; c'est signalé dans les énoncés.
 - `css/style.css` : la feuille de style ; l'identité de Sésame est dans le dernier bloc.

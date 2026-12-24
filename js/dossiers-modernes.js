@@ -440,7 +440,7 @@ pqc: {
 };
 
 /* ============================================================
-   Assemblage : cinq parties, dix-sept dossiers. Les numéros suivent l'ordre des parties.
+   Assemblage : cinq parties, dix-neuf dossiers. Les numéros suivent l'ordre des parties.
    ============================================================ */
 {
   const A = DOSSIERS_ANCIENS, M = DOSSIERS_MODERNES, deja = id => PARCOURS.flatMap(p => p.chapitres).find(c => c.id === id);
@@ -450,7 +450,7 @@ pqc: {
     { id: "sub", titre: "Les premiers secrets", sous: "Déplacer les lettres, ou les remplacer", chapitres: [A.scytale, cesar, A.stuart] },
     { id: "poly", titre: "Le chiffre indéchiffrable", sous: "Changer d'alphabet à chaque lettre", chapitres: [A.vigenere, A.kasiski, A.kerckhoffs] },
     { id: "mac", titre: "Machines et guerres", sous: "Codes, bandes perforées et rotors", chapitres: [A.zimmermann, A.masque, enigma, A.navajo] },
-    { id: "pub", titre: "La révolution des clés publiques", sous: "Partager un secret sans jamais se rencontrer", chapitres: [diffie, M.rsa, M.hachage, M.https] },
+    { id: "pub", titre: "La révolution des clés publiques", sous: "Partager un secret sans jamais se rencontrer", chapitres: [diffie, M.rsa, M.hachage, M.https, DOSSIERS_QUOTIDIEN.messagerie, DOSSIERS_QUOTIDIEN.hameconnage] },
     { id: "dem", titre: "Demain, le quantique", sous: "La physique entre dans la partie", chapitres: [M.bb84, M.shor, M.pqc] },
   );
   PARCOURS.flatMap(p => p.chapitres).forEach((c, k) => c.num = k + 1);
