@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sésame, espace professeur</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2A33'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23D9A441'/%3E%3Cpath d='M16 9.6a3.2 3.2 0 0 1 1.7 5.9l1.1 6h-5.6l1.1-6a3.2 3.2 0 0 1 1.7-5.9z' fill='%230E2A33'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icones/icone-64.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/laiton.css">
 </head>
 <body class="prof">
 <header class="entete">
   <a class="logo" href="index.html" aria-label="Sésame, retour au site élève">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="var(--soleil)" stroke-width="2.4" stroke-dasharray="3.4 3.4"/><circle cx="16" cy="16" r="9.2" fill="var(--soleil)"/><path d="M16 10.4a3 3 0 0 1 1.6 5.5l1 5.3h-5.2l1-5.3a3 3 0 0 1 1.6-5.5z" fill="var(--nuit)"/></svg>
-    sésame
+    <span class="mot" aria-hidden="true"><i>s</i><i>é</i><i>s</i><i>a</i><i>m</i><i>e</i></span>
   </a>
   <a href="index.html" style="margin-left:auto">Retour au site élève</a>
 </header>
 <main>
+  <section class="prof-haut">
+  <div class="prof-lire">
   <h1>Espace professeur</h1>
   <p class="prose documents-prof"><a href="documents/guide-prise-en-main.pdf" target="_blank" rel="noopener">Guide de prise en main (PDF)</a> : présentation du site, mise en œuvre en classe et suivi des élèves. À distribuer aux élèves : le <a href="documents/livret-eleve.pdf" target="_blank" rel="noopener">livret de l'élève (PDF)</a>. Le guide complet, avec les corrigés, se demande à <a href="mailto:jean-marc.kraeber@ac-poitiers.fr">jean-marc.kraeber@ac-poitiers.fr</a>.</p>
   <ol class="prose">
@@ -24,6 +26,8 @@
     <li>Il vous envoie ce code par l'ENT, par message ou dans un document partagé.</li>
     <li>Collez ici tous les codes reçus, toutes classes mélangées : ils se rangent seuls, et le texte autour des codes est ignoré.</li>
   </ol>
+  </div>
+  <div class="coder">
   <label for="codes">Codes des élèves</label>
   <textarea id="codes" class="reponse large" rows="5" spellcheck="false" placeholder="Adèle : SES1.eyJwIjoi…"></textarea>
   <div class="actions">
@@ -33,6 +37,8 @@
     <button class="btn lien" id="exemple">Essayer avec deux classes fictives</button>
   </div>
   <p id="etat" class="muet" aria-live="polite"></p>
+  </div>
+  </section>
   <nav id="onglets" class="onglets" aria-label="Classes"></nav>
   <div id="nouvelle" class="gestion" hidden>
     <label for="nom-classe" class="en-ligne">Nom de la nouvelle classe</label>
@@ -40,6 +46,7 @@
     <button class="btn secondaire" id="creer">Créer</button>
   </div>
   <div id="resultats"></div>
+  <section class="prof-sauvegarde">
   <h2>Sauvegarde</h2>
   <p class="prose">Les classes sont conservées dans ce navigateur. Pour les retrouver sur un autre poste, enregistrez un fichier de sauvegarde ici, puis restaurez-le là-bas : les deux jeux de données sont fusionnés.</p>
   <div class="actions">
@@ -47,6 +54,7 @@
     <label class="btn secondaire" for="imp">Restaurer une sauvegarde</label><input type="file" id="imp" accept="application/json,.json" class="sr">
     <button class="btn lien danger" id="vider">Tout effacer</button>
   </div>
+  </section>
 </main>
 <footer class="pied">
   <span>Tout est calculé dans ce navigateur. Les codes y restent enregistrés jusqu'à ce que vous les effaciez ; rien n'est envoyé sur Internet.</span>

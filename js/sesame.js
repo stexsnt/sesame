@@ -20,6 +20,7 @@ function etapePari(z, c, i, e) {
     const fait = S.paris[c.id];
     z.innerHTML = `<h1>${h(e.titre)}</h1><p class="prose question">${h(e.q)}</p>${e.doc || ""}<div class="choix pari">${e.choix.map((x, k) => `<button data-k="${k}" ${fait !== undefined ? "disabled" : ""} class="${fait === k ? "mise" : ""}">${h(x)}</button>`).join("")}</div>
       ${fait !== undefined ? `<div class="succes pari-note" role="status"><div><strong>Pari noté.</strong><p>Pas de correction pour l'instant : c'est l'expérience qui va trancher. Ton pari te sera rappelé au moment du verdict.</p></div><a class="btn" href="${suivant(c, i)}">Continuer</a></div>` : `<p class="muet">Engage-toi : ta réponse est enregistrée et ne pourra plus être modifiée.</p>`}`;
+    disposer(z, c, e);
     $$(".choix button", z).forEach(b => b.onclick = () => { S.paris[c.id] = +b.dataset.k; sauver(); const { gain } = reussir(c, i, 3); if (gain) toast(`+${gain} XP`); afficher(); $(".pari-note a", z).focus({ preventScroll: true }); });
   };
   afficher();
@@ -347,25 +348,6 @@ const VIGNETTES = {
   diffie: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="32" cy="38" r="16" class="v2"/><circle cx="88" cy="38" r="16" class="v2"/><path d="M32 54C32 84 50 80 56 92M88 54C88 84 70 80 64 92" class="v1"/><circle cx="60" cy="96" r="12" class="vp"/><path d="M52 20l8 8 8-8" class="v0"/></svg>`,
 };
 
-function frise() {
-  const partie = c => PARCOURS.find(p => p.chapitres.includes(c)).id;
-  const pts = [...ESCALES().map(c => ({ an: c.an, date: c.date, nom: c.court || c.titre, c })), ...A_VENIR].sort((a, b) => a.an - b.an);
-  // Deux rangées : une seule ligne obligerait à faire défiler, ou serait illisible.
-  const PAS = 84, X0 = 60, PAR = Math.ceil(pts.length / 2), W = X0 * 2 + PAS * (PAR - 1), Y0 = 96, H1 = 178;
-  return `<div class="chrono-defile" tabindex="0" role="group" aria-label="Frise chronologique des dix-neuf dossiers, de Sparte au quantique"><svg class="chrono" viewBox="0 0 ${W} ${192 + H1}" style="min-width:${W}px">
-    ${[Y0, Y0 + H1].map(Y => `<path d="M${X0 - 34} ${Y}H${W - X0 + 34}" class="axe"/><path d="M${W - X0 + 34} ${Y}l-9-5v10z" class="pointe"/>`).join("")}
-    ${pts.map((p, k) => {
-      const Y = Y0 + (k < PAR ? 0 : H1), x = X0 + (k % PAR) * PAS, haut = (k % PAR) % 2 === 0, mots = p.nom.split(" "), lignes = [""], an = Math.floor(p.an);
-      mots.forEach(m => { if ((lignes[lignes.length - 1] + " " + m).trim().length > 14) lignes.push(m); else lignes[lignes.length - 1] = (lignes[lignes.length - 1] + " " + m).trim(); });
-      const y0 = haut ? Y - 34 - (lignes.length - 1) * 13 : Y + 44;
-      const corps = `<path d="M${x} ${Y}V${haut ? Y - 22 : Y + 22}" class="tige"/><circle cx="${x}" cy="${Y}" r="${p.c ? 8 : 5}" class="pt ${p.c ? `ep-${partie(p.c)} ${avancement(p.c).fini ? "fait" : "ouvert"}` : "avenir"}"/>
-        <text x="${x}" y="${haut ? Y + 24 : Y - 16}" class="an">${an < 0 ? "−" + (-an) : an}</text>
-        <text x="${x}" y="${y0}" class="nom ${p.c ? "" : "avenir"}">${lignes.map((l, j) => `<tspan x="${x}" dy="${j ? 13 : 0}">${h(l)}</tspan>`).join("")}</text>`;
-      return p.c ? `<a href="#/c/${p.c.id}/${premierAFaire(p.c)}" aria-label="${h(p.nom)}, ${h(p.date)}">${corps}</a>` : `<g aria-label="${h(p.nom)}, ${h(p.date)}, dossier à venir">${corps}</g>`;
-    }).join("")}
-  </svg></div>`;
-}
-
 const RUBAN = cz("BRAVO TU AS TROUVE LA CLE DU RUBAN ELLE VAUT TROIS COMME CELLE DE CESAR", 3);
 /* Le dossier où l'élève s'est arrêté : celui de sa dernière étape réussie ou, s'il est fini, le prochain qui ne l'est pas. */
 function dossierEnCours() {
@@ -384,44 +366,48 @@ const PARTIES_CHOIX = {};
 const partieOuverte = (p, suite) => p.id in PARTIES_CHOIX ? PARTIES_CHOIX[p.id] : suite ? p.chapitres.includes(suite) : p === PARCOURS[0];
 
 function vueAccueil() {
-  const suite = dossierEnCours(), commence = Object.keys(S.faits).length > 0, nb = ESCALES().length;
+  const suite = dossierEnCours(), commence = Object.keys(S.faits).length > 0, n = Serrure.finies();
   const lien = suite ? `#/c/${suite.id}/${premierAFaire(suite)}` : "#/profil";
   app().innerHTML = `
   <section class="hero">
+    <h1>Chiffre un message. Puis casse-le.</h1>
     <div class="hero-texte">
-      <h1>Chiffre un message. Puis casse-le.</h1>
       <p>Dix-neuf dossiers, de la lanière de Sparte à l'ordinateur quantique. Dans chacun, tu chiffres avec la technique de l'époque, puis tu la casses comme elle a été cassée.</p>
       <div class="hero-actions">
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre : ${h(suite.titre)}` : "Ouvrir le premier dossier"}</a><a class="btn gros secondaire" href="#/problemes">Décrypter un message</a><a class="btn gros secondaire" href="#/atelier">Aller à l'atelier</a></div>
     </div>
+    <canvas class="hero-cadenas" aria-hidden="true"></canvas>
     <div class="hero-machine">
-      <label for="h-msg">Ton message</label><input id="h-msg" class="saisie" type="text" maxlength="28" value="SESAME OUVRE TOI" autocomplete="off" spellcheck="false" autocapitalize="characters">
-      <div class="reglage"><label for="h-cle">Clé</label><input id="h-cle" type="range" min="0" max="25" value="3"><output class="cle-val" for="h-cle">3</output></div>
-      <p class="sortie-label">Ce que voit l'espion</p><p class="chiffre sortie" aria-live="polite"></p>
+      <div><label for="h-msg">Ton message</label><input id="h-msg" class="saisie" type="text" maxlength="28" value="SESAME OUVRE TOI" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+      <div><label for="h-cle">Clé <output class="cle-val" for="h-cle">3</output></label><input id="h-cle" type="range" min="0" max="25" value="3"></div>
+      <div><p class="sortie-label">Ce que voit l'espion</p><p class="chiffre sortie" aria-live="polite"></p></div>
       <p class="hero-leg">Le chiffre de Jules César : chaque lettre avance de quelques rangs dans l'alphabet.</p>
     </div>
   </section>
-  <div class="ruban-pi" aria-hidden="true"><div><span>${RUBAN} · </span><span>${RUBAN} · </span></div></div>
   <section class="route" aria-labelledby="t-route">
-    <h2 id="t-route">Vingt-cinq siècles de secrets</h2>
+    <header><h2 id="t-route">Vingt-cinq siècles de secrets</h2>
     <p class="route-intro">Chaque chiffre a tenu jusqu'à ce que quelqu'un trouve la faille, et chaque faille a fait naître un chiffre plus solide. Entre par le dossier qui t'intrigue, ou suis-les dans l'ordre.</p>
-    ${frise()}
-    ${A_VENIR.length ? `<p class="chrono-legende"><span class="ouvert">Dossier ouvert</span><span class="avenir">À venir</span></p>` : ""}
+    <p class="route-serrure"><strong>${n === Serrure.total ? "La serrure est ouverte." : `Cette serrure a dix-neuf roues, une par dossier.`}</strong> ${n === Serrure.total ? "Toute la cryptographie tient dans cette phrase." : `Termine un dossier : sa roue s'arrête sur la bonne lettre. ${n ? `${n} roue${n > 1 ? "s" : ""} en place, ${Serrure.total - n} à trouver.` : "Les dix-neuf lettres forment une phrase."}`}</p></header>
+    ${Serrure.html()}
   </section>
-  <section aria-labelledby="t-escales">
+  <section class="dossiers" aria-labelledby="t-escales">
     <h2 id="t-escales" class="sr">Les dossiers</h2>
     ${PARCOURS.filter(ep => ep.chapitres.length).map(ep => `<details class="ep-bloc ep-${ep.id}" data-ep="${ep.id}"${partieOuverte(ep, suite) ? " open" : ""}><summary><h3 class="ep-titre"><span>${h(ep.titre)}</span> ${h(ep.sous)}</h3>
       <span class="ep-bilan">${bilanPartie(ep)}</span><span class="ep-noms">${ep.chapitres.map(c => h(c.court || c.titre)).join(", ")}</span></summary>
     <ol class="escales">${ep.chapitres.map(c => {
       const a = avancement(c), s = etoilesChap(c);
       return `<li class="ep-${ep.id} ${a.fini ? "fait" : ""}"><a href="#/c/${c.id}/${premierAFaire(c)}">
-        <span class="quand"><span class="epoque">Dossier ${c.num}</span><span class="date">${dateNb(c.date)}</span><span class="lieu">${h(c.lieu)}</span></span>
-        <span class="quoi"><strong>${h(c.titre)}</strong><span class="accroche">${h(c.accroche)}</span>
-          <span class="etat">${a.f > 0 ? `${a.f} étape${a.f > 1 ? "s" : ""} sur ${a.n} ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}<span class="niveau">${h(c.niveau)}</span></span></span>
+        <canvas class="roue-seule" data-c="${c.id}" aria-hidden="true"></canvas>
+        <span class="quoi"><span class="quand"><span class="epoque">Dossier ${c.num}</span> <span class="date">${dateNb(c.date)}</span> <span class="lieu">${h(c.lieu)}</span></span><strong>${h(c.titre)}</strong><span class="accroche">${h(c.accroche)}</span>
+          <span class="etat"><span>${a.f > 0 ? `${a.f} étape${a.f > 1 ? "s" : ""} sur ${a.n} ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}</span><span class="niveau">${h(c.niveau)}</span></span></span>
         <span class="vignette">${VIGNETTES[c.id] || ""}</span></a></li>`;
     }).join("")}</ol></details>`).join("")}
-  </section>`;
-  $$(".ep-bloc summary").forEach(s => { s.onclick = () => { const d = s.parentElement; PARTIES_CHOIX[d.dataset.ep] = !d.open; }; });
-  const maj = () => { const cle = +$("#h-cle").value; $(".hero .cle-val").textContent = cle; $(".hero .sortie").textContent = cz(nettoyer($("#h-msg").value), cle) || " "; };
+  </section>
+  <div class="ruban-pi" aria-hidden="true"><div><span>${RUBAN} · </span><span>${RUBAN} · </span></div></div>`;
+  $$(".ep-bloc summary").forEach(s => { s.onclick = () => { const d = s.parentElement; PARTIES_CHOIX[d.dataset.ep] = !d.open; setTimeout(() => window.dispatchEvent(new Event("resize")), 60); }; });
+  let tourner = () => {};
+  const maj = () => { const cle = +$("#h-cle").value; $(".hero .cle-val").textContent = cle; $(".hero .sortie").textContent = cz(nettoyer($("#h-msg").value), cle) || " "; tourner(); };
   $("#h-cle").oninput = maj; $("#h-msg").oninput = maj; maj();
+  tourner = Serrure.message($(".hero-cadenas"), $("#h-msg"), $("#h-cle"), maj);
+  Serrure.serrure($(".serrure")); $$(".roue-seule").forEach(cv => Serrure.seule(cv, chapParId(cv.dataset.c)));
 }

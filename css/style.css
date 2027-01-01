@@ -1169,15 +1169,15 @@ nav.principal a { white-space: nowrap; }
 .mo-y { background: var(--p2); } .mo-x { background: var(--soleil); } .mo-z i { background: var(--ciel); }
 
 /* ----- Atelier ----- */
-.atelier .machine { max-width: 46rem; }
+.page.atelier .machine { max-width: 46rem; }
 .at-ligne { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: 1rem; }
 .at-ligne select { width: 100%; font: 1rem var(--ui); padding: .55rem .6rem; background: var(--fond); color: var(--encre); border: 1.5px solid var(--trait); border-radius: 8px; }
 .at-aide { display: block; margin-top: .25rem; font-size: .88rem; }
-.atelier textarea { width: 100%; text-transform: uppercase; font-family: var(--mono); background: var(--fond); color: var(--encre); border: 1.5px solid var(--trait); border-radius: 8px; padding: .6rem .7rem; }
+.page.atelier textarea { width: 100%; text-transform: uppercase; font-family: var(--mono); background: var(--fond); color: var(--encre); border: 1.5px solid var(--trait); border-radius: 8px; padding: .6rem .7rem; }
 .at-sortie { background: var(--nuit); color: #E8BC66; padding: .8rem 1rem; border-radius: 8px; min-height: 3.2em; font-size: 1.1rem; }
 .at-pas { padding-left: 1.3rem; display: grid; gap: .8rem; }
 .at-pas label { margin: 0 0 .3rem; color: var(--encre); font-weight: 400; font-size: 1rem; }
-.atelier aside.contexte { max-width: 46rem; }
+.page.atelier aside.contexte { max-width: 46rem; }
 @media (max-width: 760px) { .at-ligne { grid-template-columns: 1fr; } .cad-ligne { grid-template-columns: 1fr; } .cad-fleche::after, .cad-fleche::before { display: none; } }
 @media (max-width: 760px) { nav.principal a { padding: .5rem .35rem; font-size: .84rem; } nav.principal a[data-nb]:not([data-nb=""])::after { margin-left: .2em; } }
 

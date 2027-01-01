@@ -301,6 +301,7 @@ function majEntete() {
 function appliquerTheme() {
   const sombre = S.theme !== "clair";   // Nuit étoilée par défaut ; le bouton propose une version de jour
   document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
+  $('meta[name="theme-color"]').content = "#0A1F26";
   $("#btn-theme").setAttribute("aria-pressed", sombre);
 }
 
@@ -319,7 +320,8 @@ function vueChapitre(c, brut) {
   <div class="fil">
     <a href="#/" class="retour">Les dossiers</a>
     <span class="fil-titre"><span class="fil-date">${h(c.date)}</span> <strong>${h(c.titre)}</strong></span>
-    <ol class="pas" aria-label="Étapes du dossier">${c.etapes.map((x, k) => `<li><a href="#/c/${c.id}/${k}" class="${S.faits[idEtape(c, k)] ? "fait" : ""} ${x.t === "lecon" || x.t === "pari" ? "lecon" : ""}" ${k === i ? 'aria-current="step"' : ""} title="${NOMS_ETAPES[x.t]}${x.titre ? " : " + h(x.titre) : ""}"><span class="sr">Étape ${k + 1}, ${NOMS_ETAPES[x.t]}</span></a></li>`).join("")}</ol>
+    <span class="fil-etape">Étape ${i + 1} sur ${c.etapes.length}, ${NOMS_ETAPES[e.t].toLowerCase()}</span>
+    <canvas class="fil-roues" aria-hidden="true"></canvas><ol class="pas" style="--n:${c.etapes.length}" aria-label="Étapes du dossier">${c.etapes.map((x, k) => `<li><a href="#/c/${c.id}/${k}" class="${S.faits[idEtape(c, k)] ? "fait" : ""} ${x.t === "lecon" || x.t === "pari" ? "lecon" : ""}" ${k === i ? 'aria-current="step"' : ""} title="${NOMS_ETAPES[x.t]}${x.titre ? " : " + h(x.titre) : ""}"><span class="sr">Étape ${k + 1}, ${NOMS_ETAPES[x.t]}</span></a></li>`).join("")}</ol>
   </div>
   <article class="etape etape-${e.t}${e.synthese ? " synthese" : ""}"></article>
   <nav class="etape-nav" aria-label="Navigation entre les étapes">
@@ -327,6 +329,7 @@ function vueChapitre(c, brut) {
     <a href="#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}">${i + 1 < c.etapes.length ? "Passer à la suite" : "Bilan du dossier"}</a>
   </nav>`;
   ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, pari: etapePari, manip: etapeManip, reponse: etapeReponse })[e.t]($(".etape"), c, i, e);
+  disposer($(".etape"), c, e); Serrure.etapes($(".fil-roues"), c, i);
 }
 
 const suivant = (c, i) => c.id === "defis" ? "#/problemes" : `#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}`;
@@ -336,7 +339,7 @@ function bandeauSucces(z, c, i, etoiles, expl) {
   const suite = { ameliore: `<span class="gain">Étoiles améliorées</span>`, inchange: `<span class="muet">Déjà validé auparavant</span>`,
     attendre: `<p>Tes étoiles ne changent pas aujourd'hui : refaire tout de suite, c'est recopier. Reviens un autre jour et réussis sans aide pour en gagner.</p>` }[etat];
   b.innerHTML = `<div><strong>Réussi ${etoilesHtml(total)}</strong>${gain ? `<span class="gain">+${gain} XP${double ? " (message du jour, points doublés)" : ""}</span>` : suite}${expl ? `<p>${h(expl)}</p>` : ""}</div><a class="btn" href="${suivant(c, i)}">${c.id === "defis" ? "Retour aux problèmes" : "Continuer"}</a>`;
-  z.appendChild(b); $("a", b).focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  z.appendChild(b); Serrure.avancer(); $("a", b).focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function etapeLecon(z, c, i, e) {
@@ -507,8 +510,8 @@ function etapeCode(z, c, i, e) {
   // Exercice déjà validé sans toutes ses étoiles : un autre jour, on repart du code de départ.
   const deja0 = S.faits[id], ancien = S.codes[id], aRefaire = deja0 && deja0.e < 3, repart = aRefaire && deja0.j !== aujourdhui();
   z.innerHTML = `<div class="duo">
-    <div class="enonce"><h1>${h(e.titre)}</h1><p class="difficulte">Difficulté ${"●".repeat(e.d || 1)}<span class="vide">${"●".repeat(3 - (e.d || 1))}</span><span class="sr"> ${e.d || 1} sur 3</span></p><div class="prose">${e.enonce}</div>${!aRefaire ? "" : `<div class="indice refaire"><strong>Déjà validé ${etoilesHtml(deja0.e)}</strong> ${repart ? `Pour gagner des étoiles, réécris ton programme de mémoire, sans indice, et réussis du premier coup.${ancien !== undefined ? ` <button class="btn lien" id="ancien">Revoir mon dernier programme</button>` : ""}` : "Tu pourras améliorer tes étoiles un autre jour, en réécrivant ton programme de mémoire."}</div>`}<div class="indices" aria-live="polite"></div></div>
-    <div class="atelier">
+    <div class="enonce lire"><h1>${h(e.titre)}</h1><p class="difficulte">Difficulté ${"●".repeat(e.d || 1)}<span class="vide">${"●".repeat(3 - (e.d || 1))}</span><span class="sr"> ${e.d || 1} sur 3</span></p><div class="prose">${e.enonce}</div>${!aRefaire ? "" : `<div class="indice refaire"><strong>Déjà validé ${etoilesHtml(deja0.e)}</strong> ${repart ? `Pour gagner des étoiles, réécris ton programme de mémoire, sans indice, et réussis du premier coup.${ancien !== undefined ? ` <button class="btn lien" id="ancien">Revoir mon dernier programme</button>` : ""}` : "Tu pourras améliorer tes étoiles un autre jour, en réécrivant ton programme de mémoire."}</div>`}<div class="indices" aria-live="polite"></div></div>
+    <div class="atelier coder">
       <div class="ed-hote"></div>
       <div class="actions"><button class="btn" id="verif">Vérifier</button><button class="btn secondaire" id="run">Exécuter</button><button class="btn secondaire" id="pap">Pas à pas</button><button class="btn lien" id="indice">${e.indices && e.indices.length ? "Un indice" : ""}</button><button class="btn lien" id="raz">Recommencer</button><button class="btn lien" id="sol" hidden>Voir une solution</button></div>
       <div class="cons"><p class="muet">Exécuter lance ton programme librement. Pas à pas le déroule ligne par ligne en montrant les variables. Vérifier le soumet aux tests.</p></div>
@@ -553,11 +556,12 @@ function vueFin(c, parc) {
   const tous = PARCOURS.flatMap(p => p.chapitres).filter(dispo), suite = tous[tous.indexOf(c) + 1];
   app().innerHTML = `<div class="fil"><a href="#/" class="retour">Les dossiers</a><span class="fil-titre"><span class="fil-date">${h(c.date)}</span> <strong>${h(c.titre)}</strong></span></div>
   <article class="etape bilan">
-    ${a.fini ? `<h1>Dossier classé.</h1><p class="bilan-etoiles">${s.n} / ${s.max} <span class="etoiles">★</span></p><p class="prose">${s.n === s.max ? "Toutes les étoiles : rien à redire." : "Pour gagner les étoiles manquantes, refais les étapes concernées un autre jour, de mémoire et du premier coup."}</p>`
+    ${a.fini ? `<h1>Dossier classé.</h1><p class="bilan-etoiles">${s.n} / ${s.max} <span class="etoiles">★</span></p><p class="prose">${s.n === s.max ? "Toutes les étoiles : rien à redire." : "Pour gagner les étoiles manquantes, refais les étapes concernées un autre jour, de mémoire et du premier coup."}</p><div class="planche bravo"><canvas class="roue-fin" aria-hidden="true"></canvas><p>${Serrure.finies() === Serrure.total ? "Dernière roue en place : la serrure est ouverte." : `Une roue de plus sur sa lettre. ${Serrure.finies()} sur ${Serrure.total} en place.`} <a href="#/">Voir la serrure</a></p></div>`
       : `<h1>Il reste ${a.n - a.f} étape${a.n - a.f > 1 ? "s" : ""} dans ce dossier.</h1>`}
     <ol class="recap">${c.etapes.map((e, i) => { const f = S.faits[idEtape(c, i)]; return `<li class="${f ? "fait" : ""}"><a href="#/c/${c.id}/${i}">${h(e.titre || NOMS_ETAPES[e.t])}</a>${f ? (e.t === "lecon" ? `<span class="muet">lue</span>` : e.t === "pari" ? `<span class="muet">pari noté</span>` : etoilesHtml(f.e)) : `<span class="muet">à faire</span>`}</li>`; }).join("")}</ol>
     <div class="actions fin">${a.fini && suite ? `<a class="btn" href="#/c/${suite.id}/0">Dossier suivant : ${h(suite.titre)}</a>` : !a.fini ? `<a class="btn" href="#/c/${c.id}/${premierAFaire(c)}">Reprendre le dossier</a>` : ""}<a class="btn secondaire" href="#/">Retour aux dossiers</a></div>
   </article>`;
+  if ($(".roue-fin")) Serrure.gagnee($(".roue-fin"), c);
 }
 
 function telecharger(nom, contenu, type) {

@@ -1,0 +1,2 @@
+Big Shoulders, Zilla Slab, IBM Plex Sans et IBM Plex Mono sont distribuées sous licence SIL Open Font License 1.1 (https://openfontlicense.org).
+Big Shoulders : Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders), fichier issu du paquet @fontsource-variable/big-shoulders.

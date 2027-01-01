@@ -5,9 +5,9 @@
      et cache en secours quand il n'y a pas de connexion.
    À l'installation, seuls les fichiers absents du cache sont téléchargés.
    Si Pyodide est mis à jour, changer CACHE_PY ci-dessous, dans les quatre sites. */
-const CACHE = "sesame-v10", CACHE_PY = "pyodide-314";
-const BASE = ["./", "index.html", "prof.html", "css/style.css", "js/contenu.js", "js/dossiers-anciens.js", "js/dossiers-quotidien.js", "js/dossiers-modernes.js", "js/machines.js", "js/machines-quotidien.js", "js/lexique.js", "js/moteur.js", "js/bilan.js", "js/app.js", "js/sesame.js", "js/prof.js", "js/confort.js", "js/prof-plus.js", "js/qrcode.min.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png",
-  "polices/zilla-slab-latin-500-normal.woff2", "polices/zilla-slab-latin-700-normal.woff2", "polices/ibm-plex-sans-latin-400-normal.woff2", "polices/ibm-plex-sans-latin-400-italic.woff2", "polices/ibm-plex-sans-latin-700-normal.woff2", "polices/ibm-plex-mono-latin-400-normal.woff2", "polices/ibm-plex-mono-latin-700-normal.woff2"];
+const CACHE = "sesame-v11", CACHE_PY = "pyodide-314";
+const BASE = ["./", "index.html", "prof.html", "css/style.css", "css/laiton.css", "js/contenu.js", "js/dossiers-anciens.js", "js/dossiers-quotidien.js", "js/dossiers-modernes.js", "js/machines.js", "js/machines-quotidien.js", "js/lexique.js", "js/moteur.js", "js/bilan.js", "js/app.js", "js/sesame.js", "js/cadenas.js", "js/prof.js", "js/confort.js", "js/prof-plus.js", "js/qrcode.min.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png", "icones/icone-64.png",
+  "polices/big-shoulders-latin.woff2", "polices/zilla-slab-latin-500-normal.woff2", "polices/zilla-slab-latin-700-normal.woff2", "polices/ibm-plex-sans-latin-400-normal.woff2", "polices/ibm-plex-sans-latin-400-italic.woff2", "polices/ibm-plex-sans-latin-700-normal.woff2", "polices/ibm-plex-mono-latin-400-normal.woff2", "polices/ibm-plex-mono-latin-700-normal.woff2"];
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map(f => "/pyodide/" + f);
 const remplir = (nom, liste) => caches.open(nom).then(c => Promise.all(liste.map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))))).catch(() => {});
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(Promise.all([remplir(CACHE, BASE), remplir(CACHE_PY, PY)])); });

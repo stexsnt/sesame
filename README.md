@@ -27,7 +27,7 @@ S'y ajoutent onze messages interceptés (page « Interceptions »), un atelier p
 - `js/sesame.js`, `js/machines.js`, `js/machines-quotidien.js` : l'accueil, les manipulations et l'atelier.
 - `js/app.js`, `js/moteur.js`, `js/bilan.js`, `js/prof.js` : le moteur, commun à Mue, Synapse et Périple.
 - Les signes du dossier Marie Stuart, les numéros du télégramme Zimmermann (sauf 97556) et les messages à décrypter sont inventés pour l'exercice ; c'est signalé dans les énoncés.
-- `css/style.css` : la feuille de style ; l'identité de Sésame est dans le dernier bloc.
+- `css/style.css` : la feuille de style ; l'identité de Sésame est dans le dernier bloc et dans `css/laiton.css`.
 - `tests/verifier.js` : vérifie le câblage historique d'Enigma et son message, puis que chaque solution passe ses tests (`npm install pyodide`, puis `node tests/verifier.js`).
 
 ## Publication
@@ -36,7 +36,7 @@ GitHub Pages sert la branche `gh-pages`. Après une modification de `main` : `gi
 
 ## Polices
 
-Zilla Slab, IBM Plex Sans et IBM Plex Mono, sous licence SIL Open Font License, hébergées dans `polices/`.
+Big Shoulders, Zilla Slab, IBM Plex Sans et IBM Plex Mono, sous licence SIL Open Font License, hébergées dans `polices/`.
 
 ## Confort d'usage
 
@@ -48,6 +48,8 @@ Zilla Slab, IBM Plex Sans et IBM Plex Mono, sous licence SIL Open Font License, 
   bouton « Réessayer » en cas d'échec, et rappel de sauvegarde quand huit étapes ont été validées depuis la dernière sauvegarde.
 - `manifest.webmanifest` et `icones/` : le site peut être installé sur l'écran d'accueil d'un téléphone ou d'une tablette.
 - Toutes les polices sont dans `polices/` : le site n'appelle aucun service externe.
+- Le cadenas et la serrure de l'accueil sont dessinés par `js/cadenas.js`. La phrase de la serrure (`PHRASE`) a une lettre par dossier : si l'on ajoute un dossier, il faut une phrase plus longue. Les couleurs et la mise en page sont dans `css/laiton.css`, chargée après `css/style.css`.
+- `tests/largeurs.mjs` contrôle la mise en page de 360 à 3440 px à chaque envoi.
 - Le pied de page renvoie vers le portail https://stexsnt.github.io/ et les trois autres sites.
 - `js/prof-plus.js` et `js/qrcode.min.js` (espace professeur) : QR code du lien de classe, à projeter, et impression du tableau de classe.
 - Sur téléphone, le profil propose « Envoyer mon code » par le menu de partage.
